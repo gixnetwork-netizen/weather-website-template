@@ -1,0 +1,41 @@
+/* WWV · Design 6 «Nostalgie» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 6px; --ws-abstand: 20px; --ws-schrift: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --ws-titelschrift: "Baskerville", "Baskerville Old Face", "Palatino Linotype", Georgia, serif; --ws-max: 1160px;
+  --n-messing: linear-gradient(180deg, #f3dc9a, #c8a04b 45%, #8f6a22 55%, #d6b468); }
+body { background: radial-gradient(ellipse at top, color-mix(in srgb, var(--ws-grund) 70%, #fff 30%), var(--ws-grund) 60%); }
+.n-innen { max-width: var(--ws-max); margin: 0 auto; padding-left: max(16px, 3vw); padding-right: max(16px, 3vw); }
+.n-kopf { color: var(--ws-kopftext); background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 5px),
+  linear-gradient(180deg, color-mix(in srgb, var(--ws-kopf) 85%, #000), var(--ws-kopf)); border-bottom: 4px solid #8f6a22; }
+.n-kopf > .n-innen { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 14px; }
+.n-schild { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-radius: 10px; background: color-mix(in srgb, #000 22%, transparent); box-shadow: inset 0 0 0 2px #b08a3e, inset 0 0 0 4px color-mix(in srgb, #000 30%, transparent), 0 4px 14px rgba(0,0,0,.35); min-width: 0; }
+.n-logo { width: 46px; height: 46px; object-fit: contain; }
+.n-titel { color: #f6e8c6; text-decoration: none; font: 700 clamp(1.4rem, 4vw, 2.2rem)/1.1 var(--ws-titelschrift); letter-spacing: .02em; text-shadow: 0 1px 0 #000; }
+.n-unter { margin: 2px 0 0; font-style: italic; color: #e3cf9f; font-size: .95rem; }
+.n-thermo { flex: none; display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--n-messing); box-shadow: 0 2px 6px rgba(0,0,0,.5), inset 0 0 0 4px rgba(255,255,255,.25); }
+.n-thermo span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffdf3, #efe2c0); color: #3a2d18; font: 700 1rem/1 var(--ws-schrift); box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+.n-kopf .ws-sprachen a { color: #f6e8c6; }
+.n-register .ws-menue { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; align-items: flex-end; padding-top: 6px; }
+.n-register .ws-menue::-webkit-scrollbar { display: none; }
+.n-register .ws-menue > li { flex: none; }
+.n-register .ws-menue a { display: block; padding: 9px 18px 8px; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--ws-flaeche) 70%, #b08a3e 30%); color: #3a2d18; text-decoration: none; font-weight: 700; font-size: .93rem; border: 1px solid #8f6a22; border-bottom: 0; white-space: nowrap; box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.25); }
+.n-register .ws-menue a:hover { background: color-mix(in srgb, var(--ws-flaeche) 85%, #b08a3e 15%); }
+.n-register .ws-menue a[aria-current] { background: var(--ws-flaeche); padding-bottom: 12px; box-shadow: none; position: relative; top: 4px; }
+.n-register .ws-menue ul { display: none; }
+.n-papier { background: var(--ws-flaeche); margin-top: -4px; border-top: 1px solid #8f6a22; }
+.n-papier > .n-innen { padding-top: 26px; padding-bottom: 40px; }
+.n-seitentitel { font: 700 clamp(1.7rem, 4.5vw, 2.6rem)/1.15 var(--ws-titelschrift); margin: 0 0 20px; color: var(--ws-akzent); }
+.n-papier .ws-block { background: color-mix(in srgb, var(--ws-flaeche) 92%, #e9d7a8 8%); border: 1px solid var(--ws-rand); border-radius: var(--ws-radius); padding: 18px; box-shadow: inset 0 0 0 4px var(--ws-flaeche), inset 0 0 0 5px color-mix(in srgb, var(--ws-rand) 70%, transparent), 0 2px 6px rgba(74,53,25,.12); }
+.n-papier .ws-block-titel { font: 700 1.2rem/1.2 var(--ws-titelschrift); color: var(--ws-akzent); text-align: center; }
+.n-papier .ws-block-titel::before, .n-papier .ws-block-titel::after { content: " ❦ "; color: #b08a3e; font-size: .8em; }
+.n-papier .ws-b-begruessung .ws-gruss-temp { font-family: var(--ws-titelschrift); color: var(--ws-akzent); }
+.n-papier .ws-werte-kurz .ws-wert { background: var(--ws-flaeche); border-color: var(--ws-rand); }
+.n-papier .ws-werte-kurz .ws-wert-zahl { font-family: var(--ws-titelschrift); color: var(--ws-akzent); }
+.n-papier .ws-tabelle thead th { background: color-mix(in srgb, #b08a3e 18%, transparent); color: #3a2d18; }
+.n-papier img { filter: sepia(.12); }
+.n-papier .ws-knopf { background: var(--n-messing); color: #3a2d18; border: 1px solid #8f6a22; }
+.n-fuss { background: var(--ws-kopf); color: #e3cf9f; border-top: 4px solid #8f6a22; } .n-fuss a { color: #f6e8c6; }
+.n-fuss .ws-fuss-innen { padding: 20px 0 26px; text-align: center; }
+html.ws-modus-dunkel { --ws-grund: #1e170d; --ws-flaeche: #2a2114; --ws-text: #f1e4c4; --ws-leise: #c2ad83; --ws-rand: #6b5228; --ws-akzent: #e0b45e; }
+html.ws-modus-dunkel .n-register .ws-menue a { color: #f1e4c4; }
+@media (prefers-color-scheme: dark) { html.ws-modus-auto { --ws-grund: #1e170d; --ws-flaeche: #2a2114; --ws-text: #f1e4c4; --ws-leise: #c2ad83; --ws-rand: #6b5228; --ws-akzent: #e0b45e; } html.ws-modus-auto .n-register .ws-menue a { color: #f1e4c4; } }
+.n-fuss .ws-fuss-innen { color: #e3cf9f; }
