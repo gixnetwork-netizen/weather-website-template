@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webspace und Domain – WWV</title>
+<!-- © 2026 Manuel Marmillod (marmillod.email) – kostenlos, siehe LIZENZ.txt -->
+<style>
+:root{--text:#1f2933;--leise:#5b6b7c;--rand:#dde3ea;--grund:#f5f7fa;--akzent:#1565c0;--code:#0f2740}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:#fff}
+.sprachen{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rand)}
+.sprachen nav{max-width:860px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sprachen a{padding:5px 12px;border-radius:999px;border:1px solid var(--rand);text-decoration:none;color:var(--text);font-size:.92em}
+.sprachen a.an{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.sprachen span{margin-left:auto;color:var(--leise);font-size:.85em}
+.sprachen span a{padding:0;border:0;border-radius:0;color:var(--leise);font-size:1em}.sprachen span a:hover{text-decoration:underline}
+main{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:1.9em;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.35em;margin:40px 0 10px;padding-top:10px;border-top:1px solid var(--rand)}
+h3{font-size:1.08em;margin:24px 0 6px}
+p,li{max-width:72ch}
+.lead{color:var(--leise);font-size:1.08em;margin:0 0 18px}
+.schritt{display:flex;gap:14px;align-items:flex-start;background:var(--grund);border:1px solid var(--rand);border-radius:14px;padding:14px 16px;margin:12px 0}
+.schritt b.nr{flex:none;width:34px;height:34px;border-radius:50%;background:var(--akzent);color:#fff;display:grid;place-items:center;font-size:1.05em}
+.schritt>div{min-width:0}
+.schritt div>p:first-child{margin-top:0}.schritt div>:last-child{margin-bottom:0}
+pre,code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.9em}
+code{background:#eef2f6;border-radius:5px;padding:1px 5px;color:var(--code);overflow-wrap:anywhere}
+pre{background:#0f1b2d;color:#e7eef8;border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.5}
+pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rand);padding:8px 8px}
+th{background:var(--grund);font-weight:600}
+.hinweis{background:#fff8e1;border:1px solid #ffe08a;border-radius:12px;padding:10px 14px;margin:12px 0}
+.stand{display:block;font-size:.8em;opacity:.8;margin-top:6px}
+.tipp{background:#eef4ff;border:1px solid #c7d7fe;border-radius:12px;padding:12px 16px;margin:14px 0}.tipp h3{margin:0 0 8px;font-size:1.05em}.tipp ul{margin:6px 0 8px;padding-left:20px}.tipp .klein{font-size:.85em;opacity:.85;margin:0}
+.gut{background:#e8f5e9;border:1px solid #b7dfba;border-radius:12px;padding:10px 14px;margin:12px 0}
+.recht{background:#fdecea;border:1px solid #f5c2bd;border-radius:12px;padding:10px 14px;margin:12px 0}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--rand);border-radius:10px;box-shadow:0 4px 18px rgba(15,39,64,.10)}
+figcaption{color:var(--leise);font-size:.9em;margin-top:6px}
+.bilder2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+nav.inhalt{background:var(--grund);border:1px solid var(--rand);border-radius:14px;padding:10px 18px;margin:16px 0}
+nav.inhalt ol{margin:6px 0;padding-left:20px}
+footer{margin-top:50px;color:var(--leise);font-size:.9em;border-top:1px solid var(--rand);padding-top:12px}
+a{color:var(--akzent)}
+@media print{.sprachen{display:none}article[hidden]{display:none}}
+</style>
+</head>
+<body>
+<header class="sprachen"><nav aria-label="Sprache · Language · Langue"><a href="#de" data-s="de" class="an">Deutsch</a><a href="#en" data-s="en">English</a><a href="#fr" data-s="fr">Français</a><span><a href="https://marmillod.email" target="_blank" rel="noopener">© Manuel Marmillod</a></span></nav></header>
+<main>
+<article id="a-de" lang="de">
+<h1>Webspace, eigene Domain und HTTPS – für Einsteiger</h1>
+<p class="lead">So bringen Sie Ihre WWV ins Internet, ohne Profi zu sein: gratis oder für wenige Franken im Monat, mit eigener Adresse und verschlüsselt (https).<small class="stand">Stand: Dezember 2026 – Angebote ändern sich, bitte jeweils beim Anbieter nachlesen.</small></p>
+<nav class="inhalt"><b>Inhalt</b><ol>
+<li><a href="#de-begriffe">Drei Begriffe in einfachen Worten</a></li><li><a href="#de-wahl">Welcher Weg passt zu mir?</a></li><li><a href="#de-gratis">Weg A: ganz gratis mit lima-city</a></li>
+<li><a href="#de-domain">Eigene Domain kaufen</a></li><li><a href="#de-cloudflare">Eigene Domain + Cloudflare: Weiterleitung mit HTTPS</a></li><li><a href="#de-bezahlt">Weg B: kleines Paket mit eigener Domain</a></li>
+<li><a href="#de-station">Wichtig für die Station: Daten senden</a></li><li><a href="#de-faq">Häufige Fragen</a></li></ol></nav>
+
+<h2 id="de-begriffe">1. Drei Begriffe in einfachen Worten</h2>
+<ul>
+<li><b>Webspace</b> (Hosting) = Speicherplatz bei einem Anbieter, auf den Sie die WWV hochladen. Er muss <b>PHP</b> können – fast alle tun das.</li>
+<li><b>Domain</b> = die Adresse Ihrer Seite, z. B. <code>wetter-meinort.ch</code>. Sie kostet je nach Endung rund 10–20 Franken pro Jahr und wird bei einem Domain-Anbieter gekauft.</li>
+<li><b>HTTPS</b> = die verschlüsselte Verbindung mit dem Schloss im Browser. Ohne HTTPS zeigen Browser «Nicht sicher» an.</li>
+</ul>
+
+<h2 id="de-wahl">2. Welcher Weg passt zu mir?</h2>
+<table><tr><th></th><th>Weg A: gratis</th><th>Weg A + eigene Domain</th><th>Weg B: kleines Paket</th></tr>
+<tr><td>Kosten</td><td>0</td><td>nur die Domain (≈ 10–20 Fr./Jahr)</td><td>einige Franken pro Monat, Domain oft inbegriffen</td></tr>
+<tr><td>Adresse im Browser</td><td><code>meinort.lima-city.ch</code></td><td>Besucher tippen <code>wetter-meinort.ch</code> und landen auf <code>meinort.lima-city.ch</code></td><td><code>wetter-meinort.ch</code></td></tr>
+<tr><td>HTTPS</td><td>automatisch</td><td>automatisch (Cloudflare + lima-city)</td><td>automatisch</td></tr>
+<tr><td>Schwierigkeit</td><td>leicht</td><td>mittel (einmal 20 Minuten)</td><td>leicht</td></tr></table>
+<div class="hinweis"><b>Wichtig:</b> Beim Gratis-Webspace von lima-city kann man <b>keine eigene Domain aufschalten</b> (lima-city hat das 2018 abgeschaltet; in der Paketübersicht steht bei «Aufschaltung externer Domains» für den Gratis-Webspace «nein»). Mit Cloudflare kann man die eigene Domain aber auf die Gratis-Adresse <b>weiterleiten</b> – das ist erlaubt und einfach (Kapitel 5). Wer die eigene Domain dauerhaft in der Adresszeile möchte, nimmt Weg B.</div>
+
+<h2 id="de-gratis">3. Weg A: ganz gratis mit lima-city</h2>
+<p>lima-city (Deutschland) bietet kostenlosen Webspace <b>ohne Werbung</b>: 10 GB Speicher, PHP bis 8.3, automatisches HTTPS mit Let's Encrypt, FTP mit Verschlüsselung und bis 50 E-Mails pro Tag über PHP (reicht für das Kontaktformular). Das ist ein Vorschlag – jeder andere Webspace mit PHP geht genauso.</p>
+<div class="schritt"><b class="nr">1</b><div><p><b>Konto eröffnen:</b> auf lima-city.de registrieren. Für den Gratis-Webspace stellen Sie in der Verwaltung unter «Webhosting-Paket» einen <b>Antrag</b> (oder geben einen Einladungscode ein).</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>Gratis-Adresse anlegen:</b> unter «Webseiten» → «kostenlose Subdomain erstellen». Name wählen, z. B. <code>wetter-meinort</code>, und eine Endung, z. B. <code>.lima-city.ch</code>, <code>.lima-city.at</code> oder <code>.4lima.de</code>. Als Verzeichnis einen Ordner angeben, z. B. <code>/wetter</code>.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p><b>PHP-Version</b> auf 8.3 stellen (in der Verwaltung bei den Webseiten-Einstellungen).</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Hochladen:</b> die Datei <code>wwv.zip</code> auf dem PC <b>entpacken</b> (lima-city erlaubt auf dem Gratis-Webspace keine ZIP-Dateien). Dann den <b>Inhalt</b> des Ordners «wwv» per FTP in den Ordner aus Schritt 2 laden – am einfachsten mit unserer kostenlosen <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a> (lädt alles automatisch hoch und kontrolliert am Ende, ob alles funktioniert), sonst z. B. mit FileZilla. Die FTP-Daten stehen in der Verwaltung unter «FTP».</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Einrichten:</b> <code>https://wetter-meinort.lima-city.ch/admin.php</code> öffnen, Benutzer und Passwort festlegen – der Admin führt Sie durch alles Weitere (Station, Design, Texte).</p></div></div>
+<h3>Gut zu wissen beim Gratis-Webspace</h3>
+<ul>
+<li><b>Keine Sicherung durch den Anbieter</b> und keine garantierte Verfügbarkeit. Laden Sie darum regelmässig im Admin unter «Sicherheit &amp; Sicherung» die ZIP-Sicherung herunter.</li>
+<li><b>Webcam-Bilder</b> dürfen auf dem Gratis-Webspace nicht gespeichert werden. Zeigen Sie die Webcam als Bild-Adresse von einem anderen Ort (Block «Webcam» → Adresse des Bildes).</li>
+<li><b>Bilder hochladen</b> im Admin: höchstens 4 MB pro Bild – die WWV verkleinert grosse Fotos ohnehin.</li>
+<li>«Sicherung zurückspielen» braucht das Hochladen einer ZIP-Datei – das kann auf dem Gratis-Webspace gesperrt sein. Dann die Dateien aus der Sicherung per FTP in den Ordner <code>daten</code> laden.</li>
+<li>Cronjobs gibt es gratis nicht – die WWV braucht keinen.</li>
+</ul>
+
+<h2 id="de-domain">4. Eigene Domain kaufen</h2>
+<div class="schritt"><b class="nr">1</b><div><p><b>Namen suchen:</b> kurz, leicht zu tippen, z. B. <code>wetter-meinort.ch</code>. Bei jedem Domain-Anbieter sehen Sie sofort, ob der Name noch frei ist.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>Kaufen:</b> bei einem Domain-Anbieter Ihrer Wahl (für <code>.ch</code> bei einem von SWITCH zugelassenen Anbieter). Preis je nach Endung rund 10–20 Franken pro Jahr. Achten Sie darauf, dass Sie die <b>Nameserver ändern</b> dürfen – das braucht es für Cloudflare.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Die Domain verlängert sich meist jedes Jahr automatisch. Notieren Sie sich das Datum.</p></div></div>
+
+<h2 id="de-cloudflare">5. Eigene Domain + Cloudflare: Weiterleitung mit HTTPS</h2>
+<p>Cloudflare ist gratis und sorgt dafür, dass <code>https://wetter-meinort.ch</code> verschlüsselt funktioniert und Besucher direkt auf Ihre Gratis-Adresse weitergeleitet werden.</p>
+<div class="schritt"><b class="nr">1</b><div><p>Auf <b>cloudflare.com</b> ein Gratis-Konto anlegen und «Domain hinzufügen» wählen. Ihre Domain eintragen, den Plan <b>Free</b> wählen.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>Cloudflare zeigt zwei <b>Nameserver</b> an (z. B. <code>anna.ns.cloudflare.com</code>). Diese beim Domain-Anbieter anstelle der bisherigen Nameserver eintragen. Das kann einige Stunden dauern; Cloudflare schickt eine E-Mail, sobald die Domain aktiv ist.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p><b>DNS-Einträge</b> (Cloudflare → DNS → Datensätze): zwei Einträge anlegen, beide mit orangem Wolken-Symbol (<b>Proxied</b>):</p>
+<table><tr><th>Typ</th><th>Name</th><th>Inhalt</th><th>Proxy</th></tr><tr><td>A</td><td><code>@</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr><tr><td>A</td><td><code>www</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr></table>
+<p>Die Adresse <code>192.0.2.1</code> ist ein Platzhalter – die Besucher kommen nie dort an, weil Cloudflare sie vorher weiterleitet. So empfiehlt es Cloudflare selbst.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Weiterleitung</b> (Cloudflare → Regeln → «Redirect Rules» → Regel erstellen):</p>
+<ul><li>Wenn: <b>Hostname</b> «enthält» <code>wetter-meinort.ch</code></li><li>Dann: Typ <b>Dynamisch</b>, Ausdruck <code>concat("https://wetter-meinort.lima-city.ch", http.request.uri.path)</code></li><li>Statuscode <b>301</b>, «Abfragezeichenfolge beibehalten» einschalten → Bereitstellen.</li></ul>
+<p>Im Gratis-Plan sind 10 solche Regeln möglich – eine genügt.</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Testen:</b> <code>wetter-meinort.ch</code>, <code>www.wetter-meinort.ch</code> und <code>http://wetter-meinort.ch</code> eintippen – alle drei landen verschlüsselt auf Ihrer WWV. Das Zertifikat für Ihre Domain stellt Cloudflare automatisch aus; ganz am Anfang kann das bis zu einem Tag dauern.</p></div></div>
+<div class="gut">Tipp: Tragen Sie im Admin unter «Station» die Gratis-Adresse als Webseite ein, und verwenden Sie in Prospekten, Netzwerken (AWEKAS, WOW …) und auf Visitenkarten die eigene Domain.</div>
+
+<h2 id="de-bezahlt">6. Weg B: kleines Paket mit eigener Domain</h2>
+<p>Wenn die eigene Domain in der Adresszeile stehen bleiben soll, brauchen Sie ein Paket, bei dem «externe Domains» oder «Domain inklusive» angeboten wird. Bei lima-city ist das ab dem Paket <b>Mini</b> der Fall (1 Domain inbegriffen, HTTPS automatisch; laut Preisliste 3,50 € pro Monat bei 12 Monaten Laufzeit, Stand Dezember 2026). Viele andere Anbieter in der Schweiz, Deutschland und Österreich haben ähnliche Pakete. Cloudflare brauchen Sie dann nicht – der Anbieter erledigt HTTPS selbst.</p>
+<div class="tipp"><h3>💡 Meine persönliche Empfehlung</h3>
+<ul>
+<li><b>Am günstigsten: <a href="https://www.netcup.com/de/hosting" target="_blank" rel="noopener">netcup</a></b> (Deutschland) – z. B. «Webhosting 1000»: 1 Domain inklusive, 50 GB Speicher, HTTPS-Zertifikate inklusive, ab 2,44 € pro Monat. Für eine Wetterseite reicht das völlig.</li>
+<li><b>Teurer, aber mit vielen Vorteilen: <a href="https://www.infomaniak.com/de/hosting" target="_blank" rel="noopener">Infomaniak</a></b> (Schweiz) – Server in der Schweiz, sehr angenehme und übersichtliche Bedienung, guter Support, ab CHF 10.91 pro Monat. Wer etwas mehr von seinem Hosting-Anbieter erwartet, ist hier gut aufgehoben. Auf diesem Anbieter läuft auch wetter-uesslingen.ch.</li>
+</ul>
+<p class="klein">Das ist nur meine Erfahrung aus den letzten 15 bis 20 Jahren mit verschiedenen Hosting-Anbietern. Ich verdiene nichts an dieser Empfehlung. Es gibt viele weitere gute Anbieter – vergleichen lohnt sich. Preise Stand Dezember 2026.</p></div>
+<p>Worauf achten: PHP 8.x, HTTPS mit Let's Encrypt inbegriffen, FTP oder SFTP, PHP-Funktion <code>mail()</code> für das Kontaktformular, Rechenzentrum in Europa.</p>
+
+<h2 id="de-station">7. Wichtig für die Station: Daten senden</h2>
+<ul>
+<li><b>Datei per FTP</b> (WsWin, Cumulus, Weather Display, WeeWX, unser WetterUpload): als Server die <b>FTP-Adresse des Webspaces</b> eintragen (steht in der Verwaltung des Anbieters) – <b>nicht</b> die eigene Domain, denn die zeigt bei Weg A nur auf Cloudflare.</li>
+<li><b>Direkt von der Konsole</b> (Ecowitt, Ambient, «Benutzerdefinierter Upload»): viele Konsolen senden nur <b>ohne</b> Verschlüsselung (http, Port 80). Tragen Sie darum als Server die <b>Gratis-Adresse</b> ein, z. B. <code>wetter-meinort.lima-city.ch</code>, Pfad <code>/empfang.php</code> – nicht die Cloudflare-Domain. Leitet Ihr Webspace http immer auf https um, nehmen Sie im Admin den Weg über die Hersteller-Cloud (Ecowitt-API usw.).</li>
+<li><b>Hersteller-Cloud</b> (Davis WeatherLink, Netatmo, Tempest, Ecowitt-API): funktioniert überall, die WWV holt die Werte selbst ab.</li>
+</ul>
+
+<h2 id="de-faq">8. Häufige Fragen</h2>
+<h3>Ist das mit der Weiterleitung erlaubt?</h3><p>Ja. Ihre Domain leitet Besucher sichtbar auf die Gratis-Adresse weiter – das ist eine normale Weiterleitung. Nicht erlaubt bzw. bei lima-city gratis nicht möglich ist, die Gratis-Seite unsichtbar unter der eigenen Domain «einzublenden».</p>
+<h3>Brauche ich Cloudflare, wenn ich ein bezahltes Paket habe?</h3><p>Nein. Dann tragen Sie die Domain beim Anbieter ein, und HTTPS kommt automatisch.</p>
+<h3>Die Seite zeigt «Nicht sicher»</h3><p>Rufen Sie die Seite mit <code>https://</code> auf. Bei Weg A + Cloudflare: prüfen, ob beide DNS-Einträge «Proxied» (orange Wolke) sind und die Regel aktiv ist.</p>
+<h3>Ich ziehe später um</h3><p>Im Admin «Sicherung herunterladen», beim neuen Anbieter die WWV hochladen, Sicherung zurückspielen (oder die Dateien per FTP in den Ordner <code>daten</code> legen) – fertig. Mit Cloudflare ändern Sie danach nur das Ziel der Weiterleitung.</p>
+<footer>WWV · Anleitung Webspace und Domain · © 2026 <a href="https://marmillod.email" target="_blank" rel="noopener">Manuel Marmillod</a> · Angaben ohne Gewähr, Stand Dezember 2026. lima-city, Cloudflare, netcup und Infomaniak sind Angebote der jeweiligen Firmen; diese Anleitung ist unabhängig.</footer>
+</article>
+
+<article id="a-en" lang="en" hidden>
+<h1>Web space, your own domain and HTTPS – for beginners</h1>
+<p class="lead">How to put your WWV online without being an expert: free of charge or for a few francs a month, with your own address and encrypted (https).<small class="stand">As of December 2026 – offers change, please always check with the provider.</small></p>
+<nav class="inhalt"><b>Contents</b><ol>
+<li><a href="#en-begriffe">Three terms in plain words</a></li><li><a href="#en-wahl">Which way suits me?</a></li><li><a href="#en-gratis">Way A: completely free with lima-city</a></li>
+<li><a href="#en-domain">Buying your own domain</a></li><li><a href="#en-cloudflare">Own domain + Cloudflare: redirect with HTTPS</a></li><li><a href="#en-bezahlt">Way B: small plan with your own domain</a></li>
+<li><a href="#en-station">Important for the station: sending data</a></li><li><a href="#en-faq">Frequently asked questions</a></li></ol></nav>
+
+<h2 id="en-begriffe">1. Three terms in plain words</h2>
+<ul>
+<li><b>Web space</b> (hosting) = storage at a provider where you upload the WWV. It must support <b>PHP</b> – almost all do.</li>
+<li><b>Domain</b> = the address of your site, e.g. <code>weather-myplace.ch</code>. Depending on the ending it costs about 10–20 francs a year and is bought from a domain registrar.</li>
+<li><b>HTTPS</b> = the encrypted connection with the padlock in the browser. Without HTTPS, browsers show «Not secure».</li>
+</ul>
+
+<h2 id="en-wahl">2. Which way suits me?</h2>
+<table><tr><th></th><th>Way A: free</th><th>Way A + own domain</th><th>Way B: small plan</th></tr>
+<tr><td>Cost</td><td>0</td><td>just the domain (≈ 10–20 CHF/year)</td><td>a few francs a month, domain often included</td></tr>
+<tr><td>Address in the browser</td><td><code>myplace.lima-city.ch</code></td><td>visitors type <code>weather-myplace.ch</code> and land on <code>myplace.lima-city.ch</code></td><td><code>weather-myplace.ch</code></td></tr>
+<tr><td>HTTPS</td><td>automatic</td><td>automatic (Cloudflare + lima-city)</td><td>automatic</td></tr>
+<tr><td>Difficulty</td><td>easy</td><td>medium (20 minutes, once)</td><td>easy</td></tr></table>
+<div class="hinweis"><b>Important:</b> lima-city's free web space <b>cannot be linked to your own domain</b> (lima-city switched this off in 2018; the plan overview says «nein» for external domains on the free space). With Cloudflare you can, however, <b>redirect</b> your own domain to the free address – this is allowed and simple (chapter 5). If you want your own domain to stay in the address bar, choose way B.</div>
+
+<h2 id="en-gratis">3. Way A: completely free with lima-city</h2>
+<p>lima-city (Germany) offers free web space <b>without advertising</b>: 10 GB storage, PHP up to 8.3, automatic HTTPS with Let's Encrypt, encrypted FTP and up to 50 e-mails per day via PHP (enough for the contact form). This is a suggestion – any other web space with PHP works just as well.</p>
+<div class="schritt"><b class="nr">1</b><div><p><b>Open an account</b> on lima-city.de. For the free web space, submit an <b>application</b> in the control panel under «Webhosting-Paket» (or enter an invitation code).</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>Create a free address:</b> «Webseiten» → «kostenlose Subdomain erstellen». Choose a name, e.g. <code>weather-myplace</code>, and an ending such as <code>.lima-city.ch</code>, <code>.lima-city.at</code> or <code>.4lima.de</code>. Set a folder as directory, e.g. <code>/wetter</code>.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Set the <b>PHP version</b> to 8.3 (in the website settings of the control panel).</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Upload:</b> <b>unzip</b> <code>wwv.zip</code> on your PC (the free space does not allow ZIP files). Then upload the <b>content</b> of the «wwv» folder by FTP into the folder from step 2 – easiest with our free <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a> (uploads everything automatically and checks at the end that everything works), otherwise e.g. with FileZilla. The FTP details are in the control panel under «FTP».</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Set up:</b> open <code>https://weather-myplace.lima-city.ch/admin.php</code> and choose a user name and password – the admin guides you through everything else (station, design, texts).</p></div></div>
+<h3>Good to know about the free space</h3>
+<ul>
+<li><b>No backups by the provider</b> and no guaranteed availability. Download the ZIP backup regularly in the admin under «Security &amp; backup».</li>
+<li><b>Webcam pictures</b> may not be stored on the free space. Show your webcam as a picture address from somewhere else (block «Webcam» → picture address).</li>
+<li><b>Picture uploads</b> in the admin: at most 4 MB per picture – the WWV shrinks large photos anyway.</li>
+<li>«Restore backup» needs a ZIP upload – this may be blocked on the free space. In that case upload the files from the backup by FTP into the <code>daten</code> folder.</li>
+<li>There are no cron jobs on the free space – the WWV does not need one.</li>
+</ul>
+
+<h2 id="en-domain">4. Buying your own domain</h2>
+<div class="schritt"><b class="nr">1</b><div><p><b>Find a name:</b> short and easy to type, e.g. <code>weather-myplace.ch</code>. Every registrar shows at once whether it is still free.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>Buy it</b> from a registrar of your choice (for <code>.ch</code> from a registrar accredited by SWITCH). About 10–20 francs a year depending on the ending. Make sure you may <b>change the name servers</b> – you need that for Cloudflare.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Domains usually renew automatically every year. Note the date.</p></div></div>
+
+<h2 id="en-cloudflare">5. Own domain + Cloudflare: redirect with HTTPS</h2>
+<p>Cloudflare is free and makes sure that <code>https://weather-myplace.ch</code> works encrypted and sends visitors straight to your free address.</p>
+<div class="schritt"><b class="nr">1</b><div><p>Create a free account on <b>cloudflare.com</b> and choose «Add a domain». Enter your domain and pick the <b>Free</b> plan.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>Cloudflare shows two <b>name servers</b> (e.g. <code>anna.ns.cloudflare.com</code>). Enter them at your registrar instead of the old ones. This can take a few hours; Cloudflare e-mails you when the domain is active.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p><b>DNS records</b> (Cloudflare → DNS → Records): create two records, both with the orange cloud (<b>Proxied</b>):</p>
+<table><tr><th>Type</th><th>Name</th><th>Content</th><th>Proxy</th></tr><tr><td>A</td><td><code>@</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr><tr><td>A</td><td><code>www</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr></table>
+<p>The address <code>192.0.2.1</code> is a placeholder – visitors never arrive there because Cloudflare redirects them first. This is what Cloudflare itself recommends.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Redirect</b> (Cloudflare → Rules → «Redirect Rules» → Create rule):</p>
+<ul><li>If: <b>Hostname</b> «contains» <code>weather-myplace.ch</code></li><li>Then: type <b>Dynamic</b>, expression <code>concat("https://weather-myplace.lima-city.ch", http.request.uri.path)</code></li><li>Status code <b>301</b>, switch on «Preserve query string» → Deploy.</li></ul>
+<p>The Free plan allows 10 such rules – one is enough.</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Test:</b> type <code>weather-myplace.ch</code>, <code>www.weather-myplace.ch</code> and <code>http://weather-myplace.ch</code> – all three land encrypted on your WWV. Cloudflare issues the certificate for your domain automatically; at the very beginning this can take up to a day.</p></div></div>
+<div class="gut">Tip: enter the free address as website in the admin under «Station», and use your own domain on flyers, in networks (AWEKAS, WOW …) and on business cards.</div>
+
+<h2 id="en-bezahlt">6. Way B: small plan with your own domain</h2>
+<p>If your own domain should stay in the address bar, you need a plan that offers «external domains» or «domain included». At lima-city this is the case from the <b>Mini</b> plan (1 domain included, automatic HTTPS; according to the price list 3.50 € per month on a 12-month term, as of December 2026). Many other providers in Switzerland, Germany and Austria have similar plans. You then do not need Cloudflare – the provider handles HTTPS itself.</p>
+<div class="tipp"><h3>💡 My personal recommendation</h3>
+<ul>
+<li><b>Cheapest: <a href="https://www.netcup.com/en/hosting" target="_blank" rel="noopener">netcup</a></b> (Germany) – e.g. «Webhosting 1000»: 1 domain included, 50 GB storage, HTTPS certificates included, from € 2.44 a month. That is plenty for a weather website.</li>
+<li><b>More expensive, but with many advantages: <a href="https://www.infomaniak.com/en/hosting" target="_blank" rel="noopener">Infomaniak</a></b> (Switzerland) – servers in Switzerland, very pleasant and clear control panel, good support, from CHF 10.91 a month. If you expect a bit more from your hosting provider, this is a good choice. wetter-uesslingen.ch runs here too.</li>
+</ul>
+<p class="klein">This is only my experience from the last 15 to 20 years with various hosting providers. I earn nothing from this recommendation. There are many other good providers – comparing is worthwhile. Prices as of December 2026.</p></div>
+<p>What to look for: PHP 8.x, HTTPS with Let's Encrypt included, FTP or SFTP, PHP <code>mail()</code> for the contact form, data centre in Europe.</p>
+
+<h2 id="en-station">7. Important for the station: sending data</h2>
+<ul>
+<li><b>File by FTP</b> (WsWin, Cumulus, Weather Display, WeeWX, our WetterUpload): enter the <b>FTP address of the web space</b> as server (shown in the provider's control panel) – <b>not</b> your own domain, which in way A only points to Cloudflare.</li>
+<li><b>Directly from the console</b> (Ecowitt, Ambient, «Customized upload»): many consoles only send <b>without</b> encryption (http, port 80). So enter the <b>free address</b> as server, e.g. <code>weather-myplace.lima-city.ch</code>, path <code>/empfang.php</code> – not the Cloudflare domain. If your web space always redirects http to https, use the manufacturer's cloud in the admin instead (Ecowitt API etc.).</li>
+<li><b>Manufacturer's cloud</b> (Davis WeatherLink, Netatmo, Tempest, Ecowitt API): works everywhere, the WWV fetches the values itself.</li>
+</ul>
+
+<h2 id="en-faq">8. Frequently asked questions</h2>
+<h3>Is the redirect allowed?</h3><p>Yes. Your domain visibly forwards visitors to the free address – a normal redirect. What is not allowed, or not possible for free at lima-city, is to show the free site invisibly under your own domain.</p>
+<h3>Do I need Cloudflare with a paid plan?</h3><p>No. Enter the domain at the provider and HTTPS comes automatically.</p>
+<h3>The site shows «Not secure»</h3><p>Open the site with <code>https://</code>. With way A + Cloudflare: check that both DNS records are «Proxied» (orange cloud) and the rule is active.</p>
+<h3>I want to move later</h3><p>«Download backup» in the admin, upload the WWV at the new provider, restore the backup (or put the files into the <code>daten</code> folder by FTP) – done. With Cloudflare you then only change the redirect target.</p>
+<footer>WWV · Guide web space and domain · © 2026 <a href="https://marmillod.email" target="_blank" rel="noopener">Manuel Marmillod</a> · No guarantee, as of December 2026. lima-city, Cloudflare, netcup and Infomaniak are offers of the respective companies; this guide is independent.</footer>
+</article>
+
+<article id="a-fr" lang="fr" hidden>
+<h1>Hébergement, propre domaine et HTTPS – pour débutants</h1>
+<p class="lead">Comment mettre votre WWV en ligne sans être spécialiste : gratuitement ou pour quelques francs par mois, avec votre propre adresse et chiffré (https).<small class="stand">État : décembre 2026 – les offres changent, vérifiez toujours chez le fournisseur.</small></p>
+<nav class="inhalt"><b>Sommaire</b><ol>
+<li><a href="#fr-begriffe">Trois notions en mots simples</a></li><li><a href="#fr-wahl">Quelle voie me convient ?</a></li><li><a href="#fr-gratis">Voie A : entièrement gratuit avec lima-city</a></li>
+<li><a href="#fr-domain">Acheter son propre domaine</a></li><li><a href="#fr-cloudflare">Propre domaine + Cloudflare : redirection avec HTTPS</a></li><li><a href="#fr-bezahlt">Voie B : petite offre avec propre domaine</a></li>
+<li><a href="#fr-station">Important pour la station : envoyer les données</a></li><li><a href="#fr-faq">Questions fréquentes</a></li></ol></nav>
+
+<h2 id="fr-begriffe">1. Trois notions en mots simples</h2>
+<ul>
+<li><b>Hébergement</b> (espace web) = espace de stockage chez un fournisseur, où vous téléversez la WWV. Il doit supporter <b>PHP</b> – presque tous le font.</li>
+<li><b>Domaine</b> = l'adresse de votre site, p. ex. <code>meteo-monvillage.ch</code>. Selon l'extension, il coûte environ 10 à 20 francs par an et s'achète chez un bureau d'enregistrement.</li>
+<li><b>HTTPS</b> = la connexion chiffrée avec le cadenas dans le navigateur. Sans HTTPS, les navigateurs affichent « Non sécurisé ».</li>
+</ul>
+
+<h2 id="fr-wahl">2. Quelle voie me convient ?</h2>
+<table><tr><th></th><th>Voie A : gratuit</th><th>Voie A + propre domaine</th><th>Voie B : petite offre</th></tr>
+<tr><td>Coût</td><td>0</td><td>seulement le domaine (≈ 10–20 CHF/an)</td><td>quelques francs par mois, domaine souvent inclus</td></tr>
+<tr><td>Adresse dans le navigateur</td><td><code>monvillage.lima-city.ch</code></td><td>les visiteurs tapent <code>meteo-monvillage.ch</code> et arrivent sur <code>monvillage.lima-city.ch</code></td><td><code>meteo-monvillage.ch</code></td></tr>
+<tr><td>HTTPS</td><td>automatique</td><td>automatique (Cloudflare + lima-city)</td><td>automatique</td></tr>
+<tr><td>Difficulté</td><td>facile</td><td>moyenne (20 minutes, une fois)</td><td>facile</td></tr></table>
+<div class="hinweis"><b>Important :</b> l'hébergement gratuit de lima-city <b>ne peut pas être relié à votre propre domaine</b> (lima-city a supprimé cette option en 2018 ; l'aperçu des offres indique « nein » pour les domaines externes en gratuit). Avec Cloudflare, vous pouvez en revanche <b>rediriger</b> votre domaine vers l'adresse gratuite – c'est autorisé et simple (chapitre 5). Si votre domaine doit rester dans la barre d'adresse, choisissez la voie B.</div>
+
+<h2 id="fr-gratis">3. Voie A : entièrement gratuit avec lima-city</h2>
+<p>lima-city (Allemagne) propose un hébergement gratuit <b>sans publicité</b> : 10 Go, PHP jusqu'à 8.3, HTTPS automatique avec Let's Encrypt, FTP chiffré et jusqu'à 50 e-mails par jour via PHP (suffisant pour le formulaire de contact). C'est une suggestion – tout autre hébergement avec PHP fonctionne aussi.</p>
+<div class="schritt"><b class="nr">1</b><div><p><b>Ouvrir un compte</b> sur lima-city.de. Pour l'hébergement gratuit, faites une <b>demande</b> dans l'administration sous « Webhosting-Paket » (ou saisissez un code d'invitation).</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>Créer une adresse gratuite :</b> « Webseiten » → « kostenlose Subdomain erstellen ». Choisissez un nom, p. ex. <code>meteo-monvillage</code>, et une extension comme <code>.lima-city.ch</code>, <code>.lima-city.at</code> ou <code>.4lima.de</code>. Indiquez un dossier, p. ex. <code>/wetter</code>.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Réglez la <b>version de PHP</b> sur 8.3 (dans les réglages des sites de l'administration).</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Téléverser :</b> <b>décompressez</b> <code>wwv.zip</code> sur votre PC (l'offre gratuite n'accepte pas les fichiers ZIP). Puis envoyez le <b>contenu</b> du dossier « wwv » par FTP dans le dossier de l'étape 2 – le plus simple avec notre <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a> gratuite (envoie tout automatiquement et vérifie à la fin que tout fonctionne), sinon p. ex. avec FileZilla. Les données FTP se trouvent dans l'administration sous « FTP ».</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Configurer :</b> ouvrez <code>https://meteo-monvillage.lima-city.ch/admin.php</code> et choisissez un nom d'utilisateur et un mot de passe – l'admin vous guide pour la suite (station, design, textes).</p></div></div>
+<h3>Bon à savoir sur l'offre gratuite</h3>
+<ul>
+<li><b>Pas de sauvegarde par le fournisseur</b> ni de disponibilité garantie. Téléchargez régulièrement la sauvegarde ZIP dans l'admin sous « Sécurité et sauvegarde ».</li>
+<li>Les <b>images de webcam</b> ne doivent pas être stockées sur l'offre gratuite. Affichez la webcam via l'adresse d'une image hébergée ailleurs (bloc « Webcam » → adresse de l'image).</li>
+<li><b>Images</b> dans l'admin : 4 Mo au maximum par image – la WWV réduit de toute façon les grandes photos.</li>
+<li>« Restaurer la sauvegarde » nécessite l'envoi d'un ZIP – cela peut être bloqué en gratuit. Dans ce cas, envoyez les fichiers de la sauvegarde par FTP dans le dossier <code>daten</code>.</li>
+<li>Pas de tâches cron en gratuit – la WWV n'en a pas besoin.</li>
+</ul>
+
+<h2 id="fr-domain">4. Acheter son propre domaine</h2>
+<div class="schritt"><b class="nr">1</b><div><p><b>Trouver un nom :</b> court et facile à taper, p. ex. <code>meteo-monvillage.ch</code>. Chaque bureau d'enregistrement indique tout de suite s'il est libre.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p><b>L'acheter</b> chez le bureau d'enregistrement de votre choix (pour <code>.ch</code>, chez un bureau accrédité par SWITCH). Environ 10 à 20 francs par an selon l'extension. Vérifiez que vous pouvez <b>modifier les serveurs de noms</b> – c'est nécessaire pour Cloudflare.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Le domaine se renouvelle en général automatiquement chaque année. Notez la date.</p></div></div>
+
+<h2 id="fr-cloudflare">5. Propre domaine + Cloudflare : redirection avec HTTPS</h2>
+<p>Cloudflare est gratuit et fait en sorte que <code>https://meteo-monvillage.ch</code> fonctionne en chiffré et envoie les visiteurs directement vers votre adresse gratuite.</p>
+<div class="schritt"><b class="nr">1</b><div><p>Créez un compte gratuit sur <b>cloudflare.com</b> et choisissez « Ajouter un domaine ». Saisissez votre domaine et le plan <b>Free</b>.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>Cloudflare affiche deux <b>serveurs de noms</b> (p. ex. <code>anna.ns.cloudflare.com</code>). Inscrivez-les chez votre bureau d'enregistrement à la place des anciens. Cela peut prendre quelques heures ; Cloudflare vous écrit dès que le domaine est actif.</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p><b>Enregistrements DNS</b> (Cloudflare → DNS → Enregistrements) : créez deux enregistrements, tous deux avec le nuage orange (<b>Proxied</b>) :</p>
+<table><tr><th>Type</th><th>Nom</th><th>Contenu</th><th>Proxy</th></tr><tr><td>A</td><td><code>@</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr><tr><td>A</td><td><code>www</code></td><td><code>192.0.2.1</code></td><td>Proxied</td></tr></table>
+<p>L'adresse <code>192.0.2.1</code> est fictive – les visiteurs n'y arrivent jamais, car Cloudflare les redirige avant. C'est la méthode recommandée par Cloudflare.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p><b>Redirection</b> (Cloudflare → Règles → « Redirect Rules » → Créer une règle) :</p>
+<ul><li>Si : <b>Hostname</b> « contient » <code>meteo-monvillage.ch</code></li><li>Alors : type <b>Dynamique</b>, expression <code>concat("https://meteo-monvillage.lima-city.ch", http.request.uri.path)</code></li><li>Code <b>301</b>, activer « Conserver la chaîne de requête » → Déployer.</li></ul>
+<p>Le plan Free permet 10 règles de ce type – une suffit.</p></div></div>
+<div class="schritt"><b class="nr">5</b><div><p><b>Tester :</b> tapez <code>meteo-monvillage.ch</code>, <code>www.meteo-monvillage.ch</code> et <code>http://meteo-monvillage.ch</code> – les trois arrivent en chiffré sur votre WWV. Cloudflare délivre automatiquement le certificat de votre domaine ; au tout début, cela peut prendre jusqu'à un jour.</p></div></div>
+<div class="gut">Astuce : indiquez l'adresse gratuite comme site web dans l'admin sous « Station », et utilisez votre propre domaine sur les dépliants, dans les réseaux (AWEKAS, WOW …) et sur les cartes de visite.</div>
+
+<h2 id="fr-bezahlt">6. Voie B : petite offre avec propre domaine</h2>
+<p>Si votre domaine doit rester dans la barre d'adresse, il vous faut une offre avec « domaines externes » ou « domaine inclus ». Chez lima-city, c'est le cas dès l'offre <b>Mini</b> (1 domaine inclus, HTTPS automatique ; selon la liste de prix 3,50 € par mois pour 12 mois, état décembre 2026). Beaucoup d'autres fournisseurs en Suisse, en Allemagne et en Autriche proposent des offres semblables. Cloudflare n'est alors pas nécessaire – le fournisseur gère lui-même le HTTPS.</p>
+<div class="tipp"><h3>💡 Ma recommandation personnelle</h3>
+<ul>
+<li><b>Le moins cher : <a href="https://www.netcup.com/de/hosting" target="_blank" rel="noopener">netcup</a></b> (Allemagne) – p. ex. « Webhosting 1000 » : 1 domaine inclus, 50 Go d'espace, certificats HTTPS inclus, dès 2,44 € par mois. Largement suffisant pour un site météo.</li>
+<li><b>Plus cher, mais avec beaucoup d'avantages : <a href="https://www.infomaniak.com/fr/hebergement-web" target="_blank" rel="noopener">Infomaniak</a></b> (Suisse) – serveurs en Suisse, interface très agréable et claire, bon support, dès CHF 10.91 par mois. Si vous attendez un peu plus de votre hébergeur, c'est un bon choix. wetter-uesslingen.ch y est aussi hébergé.</li>
+</ul>
+<p class="klein">Ce n'est que mon expérience de ces 15 à 20 dernières années avec divers hébergeurs. Je ne gagne rien avec cette recommandation. Il existe beaucoup d'autres bons fournisseurs – cela vaut la peine de comparer. Prix état décembre 2026.</p></div>
+<p>À vérifier : PHP 8.x, HTTPS Let's Encrypt inclus, FTP ou SFTP, fonction PHP <code>mail()</code> pour le formulaire de contact, centre de données en Europe.</p>
+
+<h2 id="fr-station">7. Important pour la station : envoyer les données</h2>
+<ul>
+<li><b>Fichier par FTP</b> (WsWin, Cumulus, Weather Display, WeeWX, notre WetterUpload) : indiquez comme serveur l'<b>adresse FTP de l'hébergement</b> (dans l'administration du fournisseur) – <b>pas</b> votre propre domaine, qui ne pointe que vers Cloudflare dans la voie A.</li>
+<li><b>Directement depuis la console</b> (Ecowitt, Ambient, « Customized upload ») : beaucoup de consoles n'envoient que <b>sans</b> chiffrement (http, port 80). Indiquez donc l'<b>adresse gratuite</b> comme serveur, p. ex. <code>meteo-monvillage.lima-city.ch</code>, chemin <code>/empfang.php</code> – pas le domaine Cloudflare. Si votre hébergement redirige toujours http vers https, utilisez plutôt le cloud du fabricant dans l'admin (API Ecowitt, etc.).</li>
+<li><b>Cloud du fabricant</b> (Davis WeatherLink, Netatmo, Tempest, API Ecowitt) : fonctionne partout, la WWV récupère elle-même les valeurs.</li>
+</ul>
+
+<h2 id="fr-faq">8. Questions fréquentes</h2>
+<h3>La redirection est-elle autorisée ?</h3><p>Oui. Votre domaine renvoie visiblement les visiteurs vers l'adresse gratuite – une redirection normale. Ce qui n'est pas autorisé, ou pas possible gratuitement chez lima-city, c'est d'afficher le site gratuit de façon invisible sous votre propre domaine.</p>
+<h3>Ai-je besoin de Cloudflare avec une offre payante ?</h3><p>Non. Inscrivez le domaine chez le fournisseur, le HTTPS est automatique.</p>
+<h3>Le site affiche « Non sécurisé »</h3><p>Ouvrez le site avec <code>https://</code>. Avec la voie A + Cloudflare : vérifiez que les deux enregistrements DNS sont « Proxied » (nuage orange) et que la règle est active.</p>
+<h3>Je veux déménager plus tard</h3><p>« Télécharger la sauvegarde » dans l'admin, téléverser la WWV chez le nouveau fournisseur, restaurer la sauvegarde (ou placer les fichiers par FTP dans le dossier <code>daten</code>) – terminé. Avec Cloudflare, il suffit ensuite de changer la cible de la redirection.</p>
+<footer>WWV · Guide hébergement et domaine · © 2026 <a href="https://marmillod.email" target="_blank" rel="noopener">Manuel Marmillod</a> · Sans garantie, état décembre 2026. lima-city, Cloudflare, netcup et Infomaniak sont des offres des entreprises respectives ; ce guide est indépendant.</footer>
+</article>
+
+</main>
+<script>
+(function () {
+  var S = ['de', 'en', 'fr'], T = {"de": "Webspace und Domain – WWV", "en": "Web space and domain – WWV", "fr": "Hébergement et domaine – WWV"};
+  function waehle(s, merken) {
+    if (S.indexOf(s) < 0) s = 'de';
+    S.forEach(function (x) { var a = document.getElementById('a-' + x); if (a) a.hidden = x !== s;
+      var l = document.querySelector('.sprachen a[data-s="' + x + '"]'); if (l) l.className = x === s ? 'an' : ''; });
+    document.documentElement.lang = s; document.title = T[s];
+    if (merken && history.replaceState) history.replaceState(null, '', '#' + s);
+  }
+  function ausAdresse() { var h = (location.hash || '').slice(1); var s = h.slice(0, 2); return S.indexOf(s) >= 0 && (h.length === 2 || h.charAt(2) === '-') ? s : ''; }
+  var start = ausAdresse();
+  if (!start) { var n = (navigator.languages && navigator.languages[0] || navigator.language || 'de').slice(0, 2).toLowerCase(); start = S.indexOf(n) >= 0 ? n : (n === 'gs' ? 'de' : 'en'); }
+  waehle(start, false);
+  if (location.hash.length > 3) { var z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }
+  document.querySelectorAll('.sprachen a[data-s]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); waehle(a.getAttribute('data-s'), true); window.scrollTo(0, 0); }; });
+  window.addEventListener('hashchange', function () { var s = ausAdresse(); if (s) waehle(s, false); });
+})();
+</script>
+</body>
+</html>

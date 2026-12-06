@@ -1,0 +1,152 @@
+﻿LIZENZ · LICENCE · LICENCE
+Wetter-Webseite-Vorlage (WWV) von Manuel Marmillod
+Weather website template (WWV) by Manuel Marmillod
+Modèle de site météo (WWV) de Manuel Marmillod
+==========================================================================================
+
+© 2026 Manuel Marmillod · https://marmillod.email
+
+
+DEUTSCH
+-------
+Alle Dateien dieses Pakets (Programme, Skripte, Vorlagen, Anleitungen, Bilder) wurden
+von Manuel Marmillod selbst entwickelt.
+
+1. Kostenlos nutzen – nur privat und nicht kommerziell. Sie dürfen das Paket kostenlos
+   auf Ihrer eigenen privaten, nicht-kommerziellen Webseite verwenden – auch für Vereine,
+   Schulen und Gemeinden. Nicht erlaubt sind Werbung, bezahlte Anzeigen, Abos und Verkauf.
+   Grund: Einige eingebaute Quellen (z. B. die Vorhersage von Open-Meteo) sind nur für
+   nicht-kommerzielle Seiten kostenlos. Spenden-Knopf, Links zu anderen Wetterseiten und
+   eine Linkliste befreundeter Stationen sind erlaubt – das ist keine Werbung.
+2. Copyright-Hinweis bleibt – Der Copyright-Hinweis in den Dateien darf nicht entfernt
+   werden. Bei Instrumenten, Diagrammen, Zeitraffer und Webcam-Bild bitte auch die kleine
+   Zeile «© Manuel Marmillod» darunter stehen lassen. Danke!
+3. Anpassen erlaubt – Farben, Texte, Grössen und Einstellungen dürfen Sie für Ihre eigene
+   Seite beliebig anpassen.
+4. Weitergeben nur unverändert – Weitergeben dürfen Sie das Paket nur unverändert,
+   vollständig und kostenlos, mit Hinweis auf https://marmillod.email .
+5. Kein Verkauf – Das Paket selbst verkaufen, gegen Geld anbieten oder in ein
+   kommerzielles Produkt einbauen ist nur mit schriftlicher Erlaubnis von Manuel
+   Marmillod gestattet.
+6. Keine Gewähr – Das Paket wird so, wie es ist, und ohne Gewähr zur Verfügung gestellt.
+   Die Nutzung erfolgt auf eigene Verantwortung; eine Haftung für Schäden ist
+   ausgeschlossen, soweit das Gesetz dies zulässt. Bitte prüfen Sie Einstellungen
+   (z. B. automatische Neustarts beim WetterWatchdog) sorgfältig, bevor Sie einen PC
+   unbeaufsichtigt laufen lassen.
+7. Webcam und Datenschutz – Wer mit WetterCam eine Webcam betreibt, ist selbst dafür
+   verantwortlich, dass keine Personen, Autokennzeichen, Nachbargrundstücke oder fremde
+   Privatbereiche erkennbar veröffentlicht werden (Privatzonen verwenden).
+8. Einzige Gegenleistung: Wetterkarte – Mit der Nutzung erlauben Sie wetter-uesslingen.ch
+   (Manuel Marmillod), unentgeltlich und unabhängig davon, ob wetter-uesslingen.ch privat
+   oder kommerziell betrieben wird:
+   - die Wetterdaten Ihrer Station, den eingetragenen Standort (Ort, Koordinaten, Höhe)
+     und alles, was dazugehört (Name der Station, Messgrössen), in vernünftigen
+     Abständen – höchstens alle 10 Minuten – abzurufen und auf der Wetterkarte von
+     wetter-uesslingen.ch zu zeigen;
+   - Ihr Webcam-Bild, falls Sie eine Webcam in die WWV eingebunden haben, auf der
+     Webcam-Karte einzublenden. Das Bild wird nicht kopiert, sondern direkt von Ihrer
+     Seite geladen;
+   - immer mit Quellenangabe und Link auf Ihre Seite. Der Standort wird so genau
+     gezeigt, wie Sie es im Block «Karte mit dem Standort» eingestellt haben.
+   Dazu meldet sich Ihre Seite höchstens einmal am Tag kurz bei wetter-uesslingen.ch an
+   (Adresse der Seite, Name der Station, Standort, Messgrössen, Webcam-Adresse).
+   Daten Ihrer Besucher, E-Mail-Adressen oder Passwörter werden nie übermittelt.
+   Webspace, Domain und Betrieb Ihrer Seite liegen bei Ihnen. Keine Werbung, keine
+   Weitergabe an Dritte. Viel Freude mit Ihrer Wetter-Webseite-Vorlage!
+
+
+ENGLISH
+-------
+All files in this package (programs, scripts, templates, guides, images) were developed
+by Manuel Marmillod himself.
+
+1. Free to use – only privately and non-commercially. You may use the package free of
+   charge on your own private, non-commercial website – also for clubs, schools and
+   municipalities. Ads, paid ads, subscriptions and sales are not allowed. Reason: some
+   built-in sources (e.g. the Open-Meteo forecast) are only free for non-commercial sites.
+   A donate button, links to other weather sites and a link list of friendly stations are
+   fine – that is not advertising.
+2. Keep the copyright notice – The copyright notice in the files must not be removed.
+   Please also keep the small line «© Manuel Marmillod» below instruments, charts,
+   time-lapse and webcam image. Thank you!
+3. Customising allowed – You may change colours, texts, sizes and settings for your own
+   site as you like.
+4. Pass on only unchanged – You may pass on the package only unchanged, complete and free
+   of charge, with a reference to https://marmillod.email .
+5. No sale – Selling the package itself, offering it for money or building it into a
+   commercial product is only allowed with written permission from Manuel Marmillod.
+6. No warranty – The package is provided as is, without any warranty. You use it at your
+   own risk; liability for damage is excluded as far as the law allows. Please check the
+   settings carefully (e.g. automatic restarts in WetterWatchdog) before leaving a PC
+   unattended.
+7. Webcam and privacy – If you run a webcam with WetterCam, you are responsible for making
+   sure that no persons, number plates, neighbouring properties or other private areas are
+   published in a recognisable way (use privacy zones).
+8. The only thing in return: the weather map – By using the package you allow
+   wetter-uesslingen.ch (Manuel Marmillod), free of charge and regardless of whether
+   wetter-uesslingen.ch is run privately or commercially:
+   - to fetch the weather data of your station, the location you entered (place,
+     coordinates, altitude) and everything that belongs to it (station name, readings)
+     at reasonable intervals – at most every 10 minutes – and show them on the weather
+     map of wetter-uesslingen.ch;
+   - to show your webcam picture on the webcam map if you have included a webcam in WWV.
+     The picture is not copied but loaded directly from your site;
+   - always with attribution and a link to your site. The location is shown as precisely
+     as you set it in the «Map with the location» block.
+   For this, your site registers briefly with wetter-uesslingen.ch at most once a day
+   (site address, station name, location, readings, webcam address). Data of your
+   visitors, e-mail addresses or passwords are never transmitted. Web space, domain and
+   running your site are up to you. No advertising, nothing passed on to third parties.
+   Enjoy your weather website template!
+
+
+FRANÇAIS
+--------
+Tous les fichiers de ce paquet (programmes, scripts, modèles, guides, images) ont été
+développés par Manuel Marmillod lui-même.
+
+1. Utilisation gratuite – seulement à titre privé et non commercial. Vous pouvez utiliser
+   le paquet gratuitement sur votre propre site privé et non commercial – aussi pour des
+   associations, des écoles et des communes. Publicité, annonces payantes, abonnements et
+   vente ne sont pas permis. Raison : certaines sources intégrées (p. ex. les prévisions
+   Open-Meteo) ne sont gratuites que pour les sites non commerciaux. Un bouton de don, des
+   liens vers d'autres sites météo et une liste de stations amies sont permis – ce n'est
+   pas de la publicité.
+2. La mention de copyright reste – La mention de copyright dans les fichiers ne doit pas
+   être supprimée. Merci de laisser aussi la petite ligne « © Manuel Marmillod » sous
+   les instruments, graphiques, timelapse et image webcam. Merci !
+3. Adaptation autorisée – Vous pouvez modifier librement couleurs, textes, tailles et
+   réglages pour votre propre site.
+4. Diffusion seulement sans modification – Vous pouvez transmettre le paquet seulement
+   sans modification, complet et gratuitement, avec un renvoi vers
+   https://marmillod.email .
+5. Pas de vente – Vendre le paquet lui-même, l'offrir contre paiement ou l'intégrer dans
+   un produit commercial n'est permis qu'avec l'autorisation écrite de Manuel Marmillod.
+6. Aucune garantie – Le paquet est fourni tel quel, sans garantie. Vous l'utilisez à vos
+   propres risques ; toute responsabilité pour des dommages est exclue dans la mesure
+   permise par la loi. Vérifiez soigneusement les réglages (p. ex. redémarrages
+   automatiques du WetterWatchdog) avant de laisser un PC fonctionner sans surveillance.
+7. Webcam et protection des données – Si vous exploitez une webcam avec WetterCam, vous
+   êtes responsable de ne publier aucune personne, plaque d'immatriculation, propriété
+   voisine ou autre zone privée de manière reconnaissable (utilisez les zones privées).
+8. Seule contrepartie : la carte météo – En utilisant le paquet, vous autorisez
+   wetter-uesslingen.ch (Manuel Marmillod), gratuitement et que wetter-uesslingen.ch soit
+   exploité à titre privé ou commercial :
+   - à récupérer les données météo de votre station, l'emplacement saisi (lieu,
+     coordonnées, altitude) et tout ce qui s'y rapporte (nom de la station, mesures) à
+     intervalles raisonnables – au plus toutes les 10 minutes – et à les afficher sur la
+     carte météo de wetter-uesslingen.ch ;
+   - à afficher l'image de votre webcam sur la carte des webcams si vous avez intégré une
+     webcam dans WWV. L'image n'est pas copiée, elle est chargée directement depuis
+     votre site ;
+   - toujours avec mention de la source et lien vers votre site. L'emplacement est
+     affiché avec la précision réglée dans le bloc « Carte avec l'emplacement ».
+   Pour cela, votre site s'annonce brièvement auprès de wetter-uesslingen.ch au plus une
+   fois par jour (adresse du site, nom de la station, emplacement, mesures, adresse de la
+   webcam). Les données de vos visiteurs, adresses e-mail ou mots de passe ne sont jamais
+   transmis. Hébergement, domaine et exploitation de votre site sont à votre charge. Pas
+   de publicité, aucune transmission à des tiers. Beaucoup de plaisir avec votre modèle !
+
+
+Fragen, Fehlermeldungen und Wünsche · Questions, bug reports and wishes · Questions,
+erreurs et souhaits:  https://marmillod.email

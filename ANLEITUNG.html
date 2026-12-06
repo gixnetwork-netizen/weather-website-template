@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung – WWV</title>
+<!-- © 2026 Manuel Marmillod (marmillod.email) – kostenlos, siehe LIZENZ.txt -->
+<style>
+:root{--text:#1f2933;--leise:#5b6b7c;--rand:#dde3ea;--grund:#f5f7fa;--akzent:#1565c0;--code:#0f2740}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:#fff}
+.sprachen{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rand)}
+.sprachen nav{max-width:860px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sprachen a{padding:5px 12px;border-radius:999px;border:1px solid var(--rand);text-decoration:none;color:var(--text);font-size:.92em}
+.sprachen a.an{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.sprachen span{margin-left:auto;color:var(--leise);font-size:.85em}
+.sprachen span a{padding:0;border:0;border-radius:0;color:var(--leise);font-size:1em}.sprachen span a:hover{text-decoration:underline}
+main{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:1.9em;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.35em;margin:40px 0 10px;padding-top:10px;border-top:1px solid var(--rand)}
+h3{font-size:1.08em;margin:24px 0 6px}
+p,li{max-width:72ch}
+.lead{color:var(--leise);font-size:1.08em;margin:0 0 18px}
+.schritt{display:flex;gap:14px;align-items:flex-start;background:var(--grund);border:1px solid var(--rand);border-radius:14px;padding:14px 16px;margin:12px 0}
+.schritt b.nr{flex:none;width:34px;height:34px;border-radius:50%;background:var(--akzent);color:#fff;display:grid;place-items:center;font-size:1.05em}
+.schritt>div{min-width:0}
+.schritt div>p:first-child{margin-top:0}.schritt div>:last-child{margin-bottom:0}
+pre,code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.9em}
+code{background:#eef2f6;border-radius:5px;padding:1px 5px;color:var(--code);overflow-wrap:anywhere}
+pre{background:#0f1b2d;color:#e7eef8;border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.5}
+pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rand);padding:8px 8px}
+th{background:var(--grund);font-weight:600}
+.hinweis{background:#fff8e1;border:1px solid #ffe08a;border-radius:12px;padding:10px 14px;margin:12px 0}
+.gut{background:#e8f5e9;border:1px solid #b7dfba;border-radius:12px;padding:10px 14px;margin:12px 0}
+.recht{background:#fdecea;border:1px solid #f5c2bd;border-radius:12px;padding:10px 14px;margin:12px 0}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--rand);border-radius:10px;box-shadow:0 4px 18px rgba(15,39,64,.10)}
+figcaption{color:var(--leise);font-size:.9em;margin-top:6px}
+.bilder2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+nav.inhalt{background:var(--grund);border:1px solid var(--rand);border-radius:14px;padding:10px 18px;margin:16px 0}
+nav.inhalt ol{margin:6px 0;padding-left:20px}
+footer{margin-top:50px;color:var(--leise);font-size:.9em;border-top:1px solid var(--rand);padding-top:12px}
+a{color:var(--akzent)}
+@media print{.sprachen{display:none}article[hidden]{display:none}}
+</style>
+</head>
+<body>
+<header class="sprachen"><nav aria-label="Sprache · Language · Langue"><a href="#de" data-s="de" class="an">Deutsch</a><a href="#en" data-s="en">English</a><a href="#fr" data-s="fr">Français</a><span><a href="https://marmillod.email" target="_blank" rel="noopener">© Manuel Marmillod</a></span></nav></header>
+<main>
+<article id="a-de" lang="de">
+<h1>Wetter-Webseite-Vorlage (WWV) – Homepage für Wetterstationen</h1>
+<p class="lead">Eine komplette Webseite für Ihre Wetterstation: 13 Designs, Admin mit Seiten-Editor, News, Bildergalerie, Kontaktformular, Datenfreigabe – ohne Datenbank, auf Deutsch, Englisch und Französisch. © 2026 Manuel Marmillod · kostenlos</p>
+<nav class="inhalt"><b>Inhalt</b><ol>
+<li><a href="#de-was">Was ist die WWV?</a></li><li><a href="#de-brauche">Was brauche ich?</a></li><li><a href="#de-hochladen">Hochladen und einrichten</a></li>
+<li><a href="#de-station">Station und Software verbinden</a></li><li><a href="#de-admin">Der Admin Schritt für Schritt</a></li><li><a href="#de-aufzeichnung">Aufzeichnung und Cronjob</a></li>
+<li><a href="#de-https">HTTPS und empfang.php</a></li><li><a href="#de-update">Aktualisieren, Sicherung, Umzug</a></li><li><a href="#de-dateien">Welche Datei macht was?</a></li><li><a href="#de-faq">Häufige Fragen</a></li></ol></nav>
+
+<h2 id="de-was">1. Was ist die WWV?</h2>
+<p>Die WWV ist ein fertiges Paket für die Homepage Ihrer Wetterstation. Sie laden einen Ordner auf Ihren Webspace, legen ein Passwort fest – und alles Weitere stellen Sie im Admin ein:</p>
+<ul><li><b>13 komplett verschiedene Designs</b> (Kacheln, Cockpit, Zeitung, Alpin, Minimal, Nostalgie, Glas, Klassisch, Dashboard, Farbenfroh, Himmel, Terminal, Notizbuch) – jedes mit eigenem Aufbau und Menü, Farben frei wählbar.</li>
+<li><b>Live-Instrumente und Diagramme</b> (unsere Wetter-Instrumente und Wetter-Diagramme), aktuelle Werte, Tageswerte, Sonne und Mond, Rekorde und Monatsstatistik.</li>
+<li><b>Seiten-Editor</b>: Jede Seite besteht aus Blöcken, die Sie verschieben, nebeneinanderstellen und einstellen. Eigene Seiten und Menüpunkte, Text-Editor mit Bildern.</li>
+<li><b>News, Bildergalerie, Webcam, Kontaktformular, Impressum</b> und eine Seite <b>«Datennutzung»</b>, auf der Sie festlegen, wer Ihre Daten wie nutzen darf.</li>
+<li>Passt zu praktisch allen Stationen: Dateien von WsWin, CumulusMX, Weather Display, WeeWX und Meteobridge, direkter Empfang von Ecowitt- und baugleichen Konsolen, Abholen bei Davis WeatherLink, Netatmo, Tempest, Ambient, Ecowitt.net und Weather Underground.</li>
+<li><b>Kein MySQL</b>: alles in JSON- und CSV-Dateien im Ordner <code>daten/</code>. Keine Cookies für Besucher.</li></ul>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/de-seite.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-seite.webp" alt="Die Webseite (Design 1 «Kacheln») mit Live-Werten, Wetterbericht und Instrumenten" width="1000" height="625" loading="lazy"></a><figcaption>Die Webseite (Design 1 «Kacheln») mit Live-Werten, Wetterbericht und Instrumenten</figcaption></figure><figure><a href="anleitung-bilder/handy.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/handy.webp" alt="Auf dem Handy: Designs «Alpin», «Farbenfroh» und «Terminal»" width="900" height="568" loading="lazy"></a><figcaption>Auf dem Handy: Designs «Alpin», «Farbenfroh» und «Terminal»</figcaption></figure></div>
+<figure><a href="anleitung-bilder/designs.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/designs.webp" alt="Alle 13 Designs – jedes mit eigenem Aufbau und Menü, Farben frei wählbar" width="1100" height="823" loading="lazy"></a><figcaption>Alle 13 Designs – jedes mit eigenem Aufbau und Menü, Farben frei wählbar</figcaption></figure>
+<h3 id="de-lizenz">Kostenlos für private Seiten – und die einzige Gegenleistung</h3><p>Die WWV ist kostenlos für <b>private, nicht-kommerzielle Wetterseiten</b>: keine Werbung, keine bezahlten Anzeigen, keine Abos, kein Verkauf. Der Grund: Einige eingebaute Quellen sind nur für nicht-kommerzielle Seiten kostenlos – zum Beispiel die Vorhersage von Open-Meteo, wo schon eine Seite mit Werbung als kommerziell gilt. Spenden-Knopf, Links zu anderen Wetterseiten und eine Linkliste befreundeter Stationen sind erlaubt – das ist keine Werbung. Beim ersten Login im Admin bestätigen Sie das mit einem Häkchen.</p><p>Die einzige Gegenleistung (LIZENZ.txt, Punkt 8): wetter-uesslingen.ch darf die Wetterdaten Ihrer Station, den Standort und alles, was dazugehört, sowie Ihr Webcam-Bild in vernünftigen Abständen (höchstens alle 10 Minuten) abrufen und auf seiner Wetterkarte und Webcam-Karte zeigen – immer mit Quelle und Link auf Ihre Seite, den Standort so genau, wie Sie es im Block «Karte mit dem Standort» eingestellt haben. Webcam-Bilder werden nicht kopiert, nur eingeblendet. Ihre Seite meldet sich dazu höchstens einmal am Tag kurz an; was genau übermittelt wird, sehen Sie im Admin unter «Datennutzung». Daten Ihrer Besucher werden nie übermittelt. Webspace, Domain und Betrieb liegen bei Ihnen – keine Werbung von uns, keine Weitergabe an Dritte.</p>
+<h2 id="de-brauche">2. Was brauche ich?</h2>
+<ul><li>Einen <b>Webspace mit PHP 7.4 oder neuer</b> (praktisch jeder, auch viele Gratis-Angebote). Ein Domainname ist schön, aber nicht nötig. Noch keinen Webspace? → <a href="ANLEITUNG-WEBSPACE.html#de">Anleitung für Einsteiger: Gratis-Webspace, eigene Domain und HTTPS</a>.</li>
+<li><b>Empfohlen:</b> unsere kostenlose <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener"><b>WebWerkstatt</b></a> für Windows – sie holt die Vorlage, lädt alles automatisch per FTP hoch und <b>kontrolliert am Ende, ob alles funktioniert</b>. Ebenfalls kostenlos: <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> für Windows – mit eingebautem Dateimanager (links Ihr PC, rechts der Server), der die ZIP-Datei auch direkt auf dem Server entpackt. Ein zusätzliches FTP-Programm brauchen Sie also nicht.</li>
+<li>Eine <b>Wetterstation</b> und – je nach Modell – eine Wettersoftware oder ein Konto beim Hersteller (siehe Abschnitt 4).</li></ul>
+
+<h2 id="de-hochladen">3. Hochladen und einrichten</h2>
+<div class="gut"><b>Am einfachsten mit der <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b> (kostenlos, Windows): <i>Website → Neue Website</i> → Vorlage <b>«Wetter-Webseite-Vorlage (WWV)»</b> → FTP-Zugang und Web-Adresse eintragen → <i>Website → Ganze Website hochladen</i>. Die WebWerkstatt überträgt alle Dateien und prüft danach selbst: Startseite erreichbar, keine PHP-Fehler, Messwerte, Admin und ob Passwort und Einstellungen geschützt sind. Bei späteren Updates lässt sie den Ordner <code>daten/</code> immer aus – Ihre Einstellungen bleiben. Weiter mit Schritt 3.</div>
+<div class="schritt"><b class="nr">1</b><div><p>Die ZIP-Datei entpacken. Den Ordner <code>wwv</code> komplett auf den Webspace hochladen – z. B. so, dass er unter <code>https://www.ihre-seite.ch/wetter/</code> erreichbar ist (Ordner beliebig umbenennen), oder seinen <b>Inhalt</b> direkt ins Hauptverzeichnis, dann ist die Wetterseite Ihre Startseite.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>Die Ordner <code>daten</code> und <code>bilder</code> müssen beschreibbar sein. Meistens sind sie es schon. Sonst im FTP-Programm: Rechtsklick → Dateiberechtigungen → <code>755</code> (falls das nicht reicht: <code>775</code>).</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p><code>admin.php</code> im Browser öffnen, z. B. <code>https://www.ihre-seite.ch/wetter/admin.php</code>. Beim ersten Mal legen Sie Benutzername und Passwort fest.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p>Die <b>Übersicht</b> zeigt eine Liste der nächsten Schritte. Arbeiten Sie sie von oben nach unten ab. Jeder Bereich hat oben rechts eine <b>Hilfe</b>.</p></div></div>
+<p class="gut">Fertig ist Ihre Seite unter <code>index.php</code> – z. B. <code>https://www.ihre-seite.ch/wetter/</code>.</p>
+
+<h2 id="de-station">4. Station und Software verbinden</h2>
+<figure><a href="anleitung-bilder/de-station.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-station.webp" alt="Admin → «Station & Software»: Name, Standort und Wettersoftware" width="1000" height="625" loading="lazy"></a><figcaption>Admin → «Station & Software»: Name, Standort und Wettersoftware</figcaption></figure>
+<p>Im Admin unter <b>«Station & Software»</b> wählen Sie Hersteller, Modell und Datenweg – die passende Anleitung erscheint direkt darunter, mit den Adressen Ihrer eigenen Installation. Mit <b>«Daten jetzt testen»</b> sehen Sie sofort, ob Werte ankommen. Überblick:</p>
+<table><thead><tr><th>Station</th><th>Einfachster Weg</th><th>Alternativen</th></tr></thead><tbody>
+<tr><td>Davis Vantage Pro2 / Vue mit WeatherLink Live, Console oder IP</td><td>WeatherLink-API (API-Key + Secret aus weatherlink.com)</td><td>CumulusMX, WeeWX, Meteobridge</td></tr>
+<tr><td>Davis mit Datenlogger am PC</td><td>WsWin (awekas.txt) oder CumulusMX (realtime.txt) + FTP</td><td>Weather Display, WeeWX</td></tr>
+<tr><td>Ecowitt, Froggit, Sainlogic, Misol (WLAN)</td><td>Konsole schickt direkt an <code>empfang.php</code> («Customized», Protokoll Ecowitt)</td><td>Ecowitt.net-API, CumulusMX, WeeWX</td></tr>
+<tr><td>Bresser WLAN</td><td>«Customized»-Server (falls angeboten), sonst Weather-Underground-API</td><td>WeeWX</td></tr>
+<tr><td>Ambient Weather</td><td>«Customized Server» an <code>empfang.php</code></td><td>AmbientWeather.net-API</td></tr>
+<tr><td>Netatmo</td><td>eigene App bei dev.netatmo.com (Client-ID, Secret, Refresh-Token)</td><td>–</td></tr>
+<tr><td>WeatherFlow Tempest</td><td>persönlicher Token aus tempestwx.com</td><td>WeeWX, Meteobridge</td></tr>
+<tr><td>Oregon, TFA, Technoline, La Crosse, Peet Bros (USB)</td><td>CumulusMX, Weather Display oder WsWin</td><td>WeeWX</td></tr>
+<tr><td>Selbstbau, Profi-Sensoren</td><td>WeeWX oder eigene JSON-Datei</td><td>Meteobridge</td></tr></tbody></table>
+<h3>Lädt Ihre Software keine Datei hoch?</h3>
+<p>Dann nehmen Sie unser Gratis-Programm <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> für Windows – wir empfehlen es auch für WsWin. Lassen Sie Ihre Software die Datendatei (z. B. <code>awekas.txt</code>) in einen eigenen <b>kleinen Datenordner</b> schreiben und wählen Sie in WetterUpload nur diesen Ordner. WetterUpload lädt jede geänderte Datei sofort per FTP in den Ordner der WWV – mit Autostart. Die Webseite selbst wird nicht überwacht: Die laden Sie einmal von Hand hoch, im Dateimanager von WetterUpload («Dateien von Hand»).</p>
+<h3>Eigene JSON-Datei</h3>
+<p>Jede Software, die eine Textdatei nach Vorlage schreiben kann, liefert auch dieses Format (Zeit als Unix-Zeit oder Text):</p>
+<pre><code>{"zeit":"2026-12-05 14:30","temp":4.2,"feuchte":81,"druck":1018.4,"wind":12,"boe":25,"richtung":240,"regenHeute":1.2,"regenRate":0,"solar":120,"uv":1.1}</code></pre>
+
+<h2 id="de-admin">5. Der Admin Schritt für Schritt</h2>
+<figure><a href="anleitung-bilder/de-uebersicht.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-uebersicht.webp" alt="Admin → «Übersicht»: die nächsten Schritte zum Abhaken, aktuelle Messwerte und ein Check des Webspace" width="1000" height="625" loading="lazy"></a><figcaption>Admin → «Übersicht»: die nächsten Schritte zum Abhaken, aktuelle Messwerte und ein Check des Webspace</figcaption></figure>
+<table><tbody>
+<tr><th>Station & Software</th><td>Name, Ort, Höhe, Koordinaten, Beschreibung; Hersteller, Modell, Datenweg mit Anleitung und Test.</td></tr>
+<tr><th>Messwerte</th><td>Messgrössen ein- und ausschalten (was aus ist, verschwindet überall), Einheiten (°C/°F, km/h · m/s · kn · mph, hPa/inHg/mmHg, mm/in), Umschalter «°C | °F» für Besucher, Zeitzone, Aktualisierung, Aufzeichnung. Die Besucher-Wahl merkt sich der Browser ohne Cookie; Instrumente, Diagramme, Statistik und Vorhersage rechnen alles um. Klima-Kennzahlen wie Frosttage bleiben nach ihrer Definition in °C.</td></tr>
+<tr><th>Eigene Sensoren</th><td>Weitere Messwerte mit Vorlagen: Bodentemperatur, Bodenfeuchte, Blattnässe, Feinstaub PM2.5/PM10, CO₂, Blitze, zusätzliche Temperatur- und Feuchtefühler, Wassertemperatur, Pegel – oder frei. Wert aus den Daten der Station (Feldname oder #Nummer), aus einer eigenen Datei/Adresse oder von Hand. Aufzeichnung alle 5 Minuten, Diagramm und grosse Anzeige als Block.</td></tr>
+<tr><th>Schneehöhe</th><td>Handmessungen mit Datum, Uhrzeit, Schneehöhe, Neuschnee und Bemerkung. Grafik «Schneehöhe pro Winter» (Monate wählbar, Neuschnee-Balken, grösste Höhe, Tage mit Schneedecke), Tabelle der Messungen, fertige Seite «Schnee» mit einem Klick.</td></tr>
+<tr><th>Design & Farben</th><td>13 Designs mit Vorschau, alle Farben frei, Aussehen der Instrumente, Hell/Dunkel, Logo und Titelbild.</td></tr>
+<tr><th>Seiten & Menü</th><td>Reihenfolge per Ziehen, Menü ein/aus, Unterseiten, neue Seiten und Links. Block-Editor: Instrumente (Auswahl, Reihenfolge, eigene Farben), Diagramme (Messgrösse, Zeitraum, Art, Farben), Werte, Text mit Editor, Bild, Galerie, Webcam, News, Rekorde, Monatswerte, Sonne/Mond, Kontakt, Datennutzung, eigener HTML-Code. Breite: ganz, zwei Drittel, halb, ein Drittel.</td></tr>
+<tr><th>Texte</th><td>Jeden festen Text der Webseite in jeder Sprache ändern, eigener Fusstext.</td></tr>
+<tr><th>Bilder</th><td>Hochladen (auch mehrere), Titel in drei Sprachen, Alben, Reihenfolge.</td></tr>
+<tr><th>News</th><td>Beiträge mit Editor, Bild, geplantem Datum und Entwurf.</td></tr>
+<tr><th>Kontakt</th><td>E-Mail-Adresse eintragen = Kontaktformular an (mit Spamschutz).</td></tr>
+<tr><th>Datenfreigabe</th><td>Lizenz wählen (CC BY 4.0, CC BY-SA, CC BY-NC, CC0, alle Rechte vorbehalten), JSON- und CSV-Downloads, Wetternetze.</td></tr>
+<tr><th>Daten weitersenden</th><td>Die Webseite schickt die Messwerte selbst an Weather Underground, WOW (wow.meteo.be), PWSweather, Weathercloud, CWOP oder eine eigene Adresse im Wunderground-Format – mit Test-Knopf und Antwort des Netzes. AWEKAS: in der Wettersoftware einschalten (z. B. WsWin). Ohne Besucher braucht es den Cronjob auf <code>daten.php</code>.</td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch, Französisch ein/aus, Standardsprache, Sprache des Admins.</td></tr>
+<tr><th>Sicherheit & Sicherung</th><td>Benutzername und Passwort ändern, Sicherung herunterladen und zurückspielen.</td></tr></tbody></table>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/de-design.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-design.webp" alt="«Design & Farben»: Design wählen, mit «Vorschau» ansehen" width="1000" height="625" loading="lazy"></a><figcaption>«Design & Farben»: Design wählen, mit «Vorschau» ansehen</figcaption></figure><figure><a href="anleitung-bilder/de-seiten.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-seiten.webp" alt="«Seiten & Menü»: Blöcke anordnen, ein- und ausblenden, einstellen" width="1000" height="625" loading="lazy"></a><figcaption>«Seiten & Menü»: Blöcke anordnen, ein- und ausblenden, einstellen</figcaption></figure><figure><a href="anleitung-bilder/de-eigene.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-eigene.webp" alt="«Eigene Sensoren»: z. B. Bodentemperatur oder Feinstaub" width="1000" height="625" loading="lazy"></a><figcaption>«Eigene Sensoren»: z. B. Bodentemperatur oder Feinstaub</figcaption></figure><figure><a href="anleitung-bilder/de-schnee.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/de-schnee.webp" alt="«Schneehöhe»: Handmessungen eintragen" width="1000" height="625" loading="lazy"></a><figcaption>«Schneehöhe»: Handmessungen eintragen</figcaption></figure></div>
+<h2 id="de-aufzeichnung">6. Aufzeichnung und Cronjob</h2>
+<p>Die WWV speichert alle 5 Minuten eine Zeile mit allen Werten (<code>daten/verlauf/JJJJ-MM-TT.csv</code>, etwa 8 MB pro Jahr) und daraus Tageswerte (<code>daten/tage.csv</code>). Daraus entstehen lange Diagramme, Rekorde und die Monatsstatistik.</p>
+<p>Die Aufzeichnung läuft, sobald jemand die Seite geöffnet hat. Damit auch nachts keine Lücken entstehen, richten Sie einen <b>Cronjob</b> ein: im Kundenmenü des Webhosters alle 5 Minuten die Adresse <code>https://www.ihre-seite.ch/wetter/daten.php</code> aufrufen lassen. Bietet Ihr Hoster das nicht an, gibt es kostenlose Online-Dienste, die eine Adresse regelmässig aufrufen.</p>
+
+<h2 id="de-https">7. HTTPS und empfang.php</h2>
+<p>Ecowitt- und viele baugleiche Konsolen können nur über einfaches <b>HTTP</b> (Port 80) senden. Leitet Ihr Webspace oder Cloudflare alle Aufrufe auf HTTPS um, kommt nichts an. Lösung: für <code>empfang.php</code> eine Ausnahme einrichten (Cloudflare: Regel für <code>*ihre-seite.ch/wetter/empfang.php*</code> mit «Always Use HTTPS» aus und SSL «Flexible» oder «Off» nur für diese Adresse). Alle anderen Seiten bleiben verschlüsselt.</p>
+
+<h2 id="de-update">8. Aktualisieren, Sicherung, Umzug</h2>
+<div class="gut"><b>Updates sind sicher:</b> Alles, was Sie eingeben und hochladen, liegt nur in den Ordnern <code>daten/</code> und <code>bilder/</code>. Ein Update ersetzt nur Programmdateien; neue Einstellungen bekommen selbst Standardwerte, und vor jedem Update wird automatisch gesichert.</div>
+<ul><li><b>Neue Version mit ZIP</b>: Admin → «Aktualisieren» → <code>wwv.zip</code> auswählen → «Update einspielen».</li>
+<li><b>Neue Version mit der <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b>: neue <code>wwv.zip</code> in den Ordner der Website entpacken (überschreiben), dann <i>Alle geänderten Dateien hochladen</i> – <code>daten/</code> wird nie hochgeladen, und am Ende wird automatisch kontrolliert.</li>
+<li><b>Neue Version ohne ZIP</b> (z. B. Gratis-Webspace): <code>wwv.zip</code> entpacken und alle Dateien per FTP hochladen und überschreiben – <b>ausser</b> den Ordnern <code>daten/</code> und <code>bilder/</code>. Beim nächsten Aufruf von <code>admin.php</code> stellt sich alles selbst um.</li>
+<li><b>Automatische Sicherungen</b>: täglich und vor jedem Update oder Import (Admin → «Aktualisieren»).</li>
+<li><b>Sicherung</b>: Admin → Sicherheit & Sicherung → «Sicherung herunterladen» (ZIP mit Einstellungen, Seiten, News, Messwerten und Bildern).</li>
+<li><b>Umzug</b>: Paket auf den neuen Webspace laden, Zugang anlegen, Sicherung zurückspielen.</li>
+<li><b>Passwort vergessen</b>: per FTP <code>daten/zugang.json</code> löschen und <code>admin.php</code> neu aufrufen.</li></ul>
+
+<h3 id="de-import">Alte Messwerte übernehmen (WsWin, Cumulus, CSV)</h3>
+<p>Admin → <b>«Alte Daten übernehmen»</b>. Dort steht Schritt für Schritt, wie Sie die Dateien aus WsWin holen (Datei → Exportieren … → «Alle Monatsdateien exportieren», Ordner «Export»), aus Cumulus (Ordner «data») oder aus jedem anderen Programm. Die Wetter-Webseite erkennt Trennzeichen, Dezimalzeichen, Datumsformat, Spalten, Einheiten (auch °F, inHg, mph) und die Zählweise des Regens selbst; Sie prüfen die Zuordnung in einer Vorschau. Das Übernehmen läuft in kleinen Schritten, auch auf Gratis-Webspace. Tage mit eigenen Messwerten bleiben unverändert, und «Rückgängig» entfernt den ganzen Import wieder. Viele Dateien: per FTP in den Ordner <code>daten/import</code> kopieren.</p>
+
+<h3 id="de-wetterbloecke">Wetter-Blöcke, Archiv und Webcam-Zeitraffer</h3><p>Seit Version 1.3 gibt es 17 Wetter-Blöcke (im Seiten-Editor unter «Block hinzufügen»): Vorhersage, Unwetterwarnungen, Wetterbericht in Worten, Jahresvergleich, Heute vor einem Jahr, Windrose, Jahreskalender, Wärmestreifen, Klimatabelle, Heizgradtage, Garten, gefühlte Werte, Schneehöhe, Sonne und Mond, Archiv-Kalender, Monatsbericht und Webcam-Zeitraffer. Vorhersage und Warnungen holt Ihr Webspace direkt beim Anbieter (Open-Meteo, Deutscher Wetterdienst, GeoSphere Austria, MET Norway – alle frei nutzbar mit Quellenangabe, die automatisch erscheint) und speichert sie zwischen. Alles andere wird aus Ihren eigenen Messwerten berechnet; je länger die Station aufzeichnet – oder je mehr alte Daten Sie übernehmen –, desto aussagekräftiger. Für den <b>Zeitraffer</b> lassen Sie Ihre Webcam-Software die Bilder mit Datum im Dateinamen in einen Ordner neben der Webseite hochladen (z. B. <code>webcam/</code>) und tragen diesen Ordner im Block ein. Nach einem Update auf 1.3 sind die neuen Seiten «Klima» und «Archiv» angelegt, aber ausgeblendet – unter «Seiten & Menü» einschalten.</p>
+<h3 id="de-stationen">Mehrere Wetterstationen auf einer Seite</h3><p>Unter «Stationen» im Admin fügen Sie weitere Stationen hinzu (bis 20). Jede hat eigene Datenquelle, Standort, Messgrössen und Aufzeichnung in <code>daten/stationen/&lt;kennung&gt;/</code>; die Hauptstation bleibt, wie sie ist. Die Besucher wechseln oben auf jeder Seite zwischen den Stationen, der Block «Unsere Stationen» zeigt alle mit den aktuellen Werten. Vorhersage, Warnungen, Archiv, Statistik und Klima gelten jeweils für die gewählte Station. Stationen, die selbst senden (Ecowitt & Co.), bekommen die Adresse <code>empfang.php?station=&lt;kennung&gt;</code> oder eine eigene Kennung (PASSKEY). Die Aufzeichnung aller Stationen läuft über <code>daten.php</code> (Cronjob wie gewohnt genügt).</p>
+<h3 id="de-extras">Gästebuch, Suche, Widget, Kiosk und RSS</h3><p>Blöcke «Gästebuch» (Einträge erst nach Ihrer Freigabe unter Admin → Gästebuch) und «Suche» (Seiten und News). Unter «Datenfreigabe» finden Sie den Code für ein kleines <b>Wetter-Widget</b> zum Einbinden auf anderen Seiten (<code>widget.php</code>), die <b>Kiosk-Anzeige</b> für Fernseher oder Wand-Tablet (<code>kiosk.php</code>, wechselt bei mehreren Stationen) und den <b>RSS-Feed</b> (<code>rss.php</code>). Besucher können oben in der Fusszeile zwischen hell und dunkel wechseln (abschaltbar unter Design → Darstellung). Fragen zur Vorlage stellen Sie im <a href="https://wetter-uesslingen.ch/?s=community&amp;k=wwv">Forum</a>.</p>
+<h3 id="de-api">Daten-Schnittstelle (API)</h3><p><code>api.php</code> beschreibt für Entwickler alle Adressen (<code>daten.php</code>, <code>verlauf.php</code>, CSV), jedes Feld mit Einheit, ein echtes Beispiel Ihrer Station und Beispiel-Code für JavaScript, PHP, Python und Home Assistant. Die Seite zeigt nur, was Sie unter «Datenfreigabe» freigegeben haben; der Link steht auf der Seite «Datennutzung».</p>
+<h2 id="de-dateien">9. Welche Datei macht was?</h2>
+<table><tbody>
+<tr><td><code>index.php</code></td><td>die Webseite für Besucher</td></tr><tr><td><code>admin.php</code></td><td>der Admin</td></tr>
+<tr><td><code>daten.php</code></td><td>aktuelle Werte als JSON (Instrumente, Live-Werte); zeichnet auf</td></tr><tr><td><code>verlauf.php</code></td><td>Werte über Zeit (Diagramme) und CSV-Downloads</td></tr>
+<tr><td><code>empfang.php</code></td><td>Empfang für Konsolen, die selbst senden</td></tr><tr><td><code>kern/</code></td><td>das Programm – nicht ändern</td></tr>
+<tr><td><code>designs/</code></td><td>die 13 Designs (layout.php + design.css)</td></tr><tr><td><code>assets/</code></td><td>Instrumente, Diagramme, Skripte und Grundaussehen</td></tr>
+<tr><td><code>daten/</code></td><td>Ihre Einstellungen und Messwerte (geschützt)</td></tr><tr><td><code>bilder/</code></td><td>Ihre hochgeladenen Bilder</td></tr></tbody></table>
+
+<h2 id="de-faq">10. Häufige Fragen</h2>
+<h3>«Die Datei … gibt es nicht»</h3><p>Ihre Software lädt die Datei an einen anderen Ort. Prüfen Sie im FTP-Programm, wo sie liegt, und tragen Sie den Pfad vom Ordner der WWV aus ein, z. B. <code>../realtime.txt</code>.</p>
+<h3>«Daten veraltet»</h3><p>Die Datei wird nicht mehr erneuert – läuft Ihre Software, ist der PC an, klappt der FTP-Upload? Unser WetterWatchdog kann einen Wetter-PC automatisch neu starten.</p>
+<h3>Instrumente zeigen Striche</h3><p>Die Messgrösse ist ausgeschaltet oder die Software liefert sie nicht. Unter «Messwerte» sehen Sie rechts, was gerade geliefert wird.</p>
+<h3>Kein Kontaktformular-Mail</h3><p>Manche Gratis-Webspaces verschicken keine E-Mails (PHP <code>mail()</code>). Spam-Ordner prüfen oder Anbieter fragen.</p>
+<h3>Darf ich die Copyright-Zeile entfernen?</h3><p>Nein – die Zeile «Homepage-Vorlage WWV · © Manuel Marmillod» in der Fusszeile bleibt stehen. Dafür ist alles kostenlos (siehe <code>LIZENZ.txt</code>).</p>
+</article>
+<article id="a-en" lang="en" hidden>
+<h1>Wetter-Webseite-Vorlage (WWV) – homepage for weather stations</h1>
+<p class="lead">A complete website for your weather station: 13 designs, admin with page editor, news, picture gallery, contact form, data sharing – no database, in German, English and French. © 2026 Manuel Marmillod · free</p>
+<nav class="inhalt"><b>Contents</b><ol>
+<li><a href="#en-was">What is WWV?</a></li><li><a href="#en-brauche">What do I need?</a></li><li><a href="#en-hochladen">Upload and set up</a></li>
+<li><a href="#en-station">Connecting station and software</a></li><li><a href="#en-admin">The admin step by step</a></li><li><a href="#en-aufzeichnung">Recording and cron job</a></li>
+<li><a href="#en-https">HTTPS and empfang.php</a></li><li><a href="#en-update">Updating, backup, moving</a></li><li><a href="#en-dateien">Which file does what?</a></li><li><a href="#en-faq">FAQ</a></li></ol></nav>
+
+<h2 id="en-was">1. What is WWV?</h2>
+<p>WWV is a ready-made package for your weather station's homepage. You upload one folder to your web space, set a password – and set up everything else in the admin:</p>
+<ul><li><b>13 completely different designs</b> (Tiles, Cockpit, Newspaper, Alpine, Minimal, Nostalgia, Glass, Classic, Dashboard, Colourful, Sky, Terminal, Notebook) – each with its own layout and menu, colours freely selectable.</li>
+<li><b>Live instruments and charts</b> (our weather instruments and weather charts), current values, daily values, sun and moon, records and monthly statistics.</li>
+<li><b>Page editor</b>: every page consists of blocks you move, place side by side and configure. Your own pages and menu items, text editor with pictures.</li>
+<li><b>News, picture gallery, webcam, contact form, legal notice</b> and a <b>«Data use»</b> page where you decide who may use your data and how.</li>
+<li>Works with practically every station: files from WsWin, CumulusMX, Weather Display, WeeWX and Meteobridge, direct reception from Ecowitt and compatible consoles, fetching from Davis WeatherLink, Netatmo, Tempest, Ambient, Ecowitt.net and Weather Underground.</li>
+<li><b>No MySQL</b>: everything in JSON and CSV files in the <code>daten/</code> folder. No cookies for visitors.</li></ul>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/en-seite.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-seite.webp" alt="The website (design 1 «Tiles») with live values, weather report and instruments" width="1000" height="625" loading="lazy"></a><figcaption>The website (design 1 «Tiles») with live values, weather report and instruments</figcaption></figure><figure><a href="anleitung-bilder/handy.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/handy.webp" alt="On the phone: designs «Alpine», «Colourful» and «Terminal»" width="900" height="568" loading="lazy"></a><figcaption>On the phone: designs «Alpine», «Colourful» and «Terminal»</figcaption></figure></div>
+<figure><a href="anleitung-bilder/designs.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/designs.webp" alt="All 13 designs – each with its own layout and menu, colours freely selectable" width="1100" height="823" loading="lazy"></a><figcaption>All 13 designs – each with its own layout and menu, colours freely selectable</figcaption></figure>
+<h3 id="en-lizenz">Free for private sites – and the only thing in return</h3><p>WWV is free for <b>private, non-commercial weather sites</b>: no ads, no paid ads, no subscriptions, no sales. The reason: some built-in sources are only free for non-commercial sites – for example the Open-Meteo forecast, where a site with ads already counts as commercial. A donate button, links to other weather sites and a link list of friendly stations are fine – that is not advertising. You confirm this with a tick at the first admin login.</p><p>The only thing in return (LIZENZ.txt, point 8): wetter-uesslingen.ch may fetch your station's weather data, the location and everything that belongs to it, and your webcam picture at reasonable intervals (at most every 10 minutes) and show them on its weather map and webcam map – always with source and link to your site, the location as precise as you set it in the «Map with the location» block. Webcam pictures are not copied, only shown. Your site registers briefly at most once a day; what exactly is transmitted is shown in the admin under «Data use». Data of your visitors is never transmitted. Web space, domain and running the site are up to you – no advertising from us, nothing passed on to third parties.</p>
+<h2 id="en-brauche">2. What do I need?</h2>
+<ul><li>A <b>web space with PHP 7.4 or newer</b> (practically any, including many free offers). A domain name is nice but not required. No web space yet? → <a href="ANLEITUNG-WEBSPACE.html#en">Beginner's guide: free web space, own domain and HTTPS</a>.</li>
+<li><b>Recommended:</b> our free <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener"><b>WebWerkstatt</b></a> for Windows – it fetches the template, uploads everything automatically by FTP and <b>checks at the end that everything works</b>. Also free: <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> for Windows – with a built-in file manager (your PC on the left, the server on the right) that can also unpack the ZIP file directly on the server. So you do not need an extra FTP program.</li>
+<li>A <b>weather station</b> and – depending on the model – weather software or an account with the manufacturer (see section 4).</li></ul>
+
+<h2 id="en-hochladen">3. Upload and set up</h2>
+<div class="gut"><b>Easiest with <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b> (free, Windows): <i>Website → New website</i> → template <b>«Weather website template (WWV)»</b> → enter FTP access and web address → <i>Website → Upload the whole website</i>. WebWerkstatt transfers all files and then checks by itself: home page reachable, no PHP errors, readings, admin and whether password and settings are protected. For later updates it always leaves out the <code>daten/</code> folder – your settings stay. Continue with step 3.</div>
+<div class="schritt"><b class="nr">1</b><div><p>Unzip the file. Upload the whole <code>wwv</code> folder to your web space – e.g. so that it is reachable at <code>https://www.your-site.com/weather/</code> (rename the folder as you like), or upload its <b>contents</b> straight into the main folder, then the weather site is your home page.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>The folders <code>daten</code> and <code>bilder</code> must be writable. Usually they already are. Otherwise in the FTP program: right-click → file permissions → <code>755</code> (if that is not enough: <code>775</code>).</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Open <code>admin.php</code> in the browser, e.g. <code>https://www.your-site.com/weather/admin.php</code>. The first time you choose a user name and password.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p>The <b>overview</b> shows a list of the next steps. Work through it from top to bottom. Each section has a <b>Help</b> button at the top right.</p></div></div>
+<p class="gut">Your site is ready at <code>index.php</code> – e.g. <code>https://www.your-site.com/weather/</code>.</p>
+
+<h2 id="en-station">4. Connecting station and software</h2>
+<figure><a href="anleitung-bilder/en-station.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-station.webp" alt="Admin → «Station & software»: name, location and weather software" width="1000" height="625" loading="lazy"></a><figcaption>Admin → «Station & software»: name, location and weather software</figcaption></figure>
+<p>In the admin under <b>«Station & software»</b> you choose manufacturer, model and data path – the matching guide appears right below, with the addresses of your own installation. With <b>«Test data now»</b> you see immediately whether values arrive. Overview:</p>
+<table><thead><tr><th>Station</th><th>Easiest way</th><th>Alternatives</th></tr></thead><tbody>
+<tr><td>Davis Vantage Pro2 / Vue with WeatherLink Live, Console or IP</td><td>WeatherLink API (API key + secret from weatherlink.com)</td><td>CumulusMX, WeeWX, Meteobridge</td></tr>
+<tr><td>Davis with data logger on a PC</td><td>WsWin (awekas.txt) or CumulusMX (realtime.txt) + FTP</td><td>Weather Display, WeeWX</td></tr>
+<tr><td>Ecowitt, Froggit, Sainlogic, Misol (Wi-Fi)</td><td>Console sends straight to <code>empfang.php</code> («Customized», protocol Ecowitt)</td><td>Ecowitt.net API, CumulusMX, WeeWX</td></tr>
+<tr><td>Bresser Wi-Fi</td><td>«Customized» server (if offered), otherwise Weather Underground API</td><td>WeeWX</td></tr>
+<tr><td>Ambient Weather</td><td>«Customized Server» to <code>empfang.php</code></td><td>AmbientWeather.net API</td></tr>
+<tr><td>Netatmo</td><td>your own app at dev.netatmo.com (client ID, secret, refresh token)</td><td>–</td></tr>
+<tr><td>WeatherFlow Tempest</td><td>personal token from tempestwx.com</td><td>WeeWX, Meteobridge</td></tr>
+<tr><td>Oregon, TFA, Technoline, La Crosse, Peet Bros (USB)</td><td>CumulusMX, Weather Display or WsWin</td><td>WeeWX</td></tr>
+<tr><td>DIY, professional sensors</td><td>WeeWX or your own JSON file</td><td>Meteobridge</td></tr></tbody></table>
+<h3>Your software does not upload a file?</h3>
+<p>Then use our free program <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> for Windows – we also recommend it for WsWin. Let your software write the data file (e.g. <code>awekas.txt</code>) into its own <b>small data folder</b> and choose only this folder in WetterUpload. WetterUpload uploads every changed file by FTP straight into the WWV folder – with autostart. The website itself is not watched: upload it once by hand in WetterUpload's file manager («Manual files»).</p>
+<h3>Your own JSON file</h3>
+<p>Any software that can write a text file from a template can also deliver this format (time as Unix time or text):</p>
+<pre><code>{"zeit":"2026-12-05 14:30","temp":4.2,"feuchte":81,"druck":1018.4,"wind":12,"boe":25,"richtung":240,"regenHeute":1.2,"regenRate":0,"solar":120,"uv":1.1}</code></pre>
+
+<h2 id="en-admin">5. The admin step by step</h2>
+<figure><a href="anleitung-bilder/en-uebersicht.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-uebersicht.webp" alt="Admin → «Overview»: next steps to tick off, current readings and a web space check" width="1000" height="625" loading="lazy"></a><figcaption>Admin → «Overview»: next steps to tick off, current readings and a web space check</figcaption></figure>
+<table><tbody>
+<tr><th>Station & software</th><td>Name, location, altitude, coordinates, description; manufacturer, model, data path with guide and test.</td></tr>
+<tr><th>Readings</th><td>Switch readings on and off (whatever is off disappears everywhere), units (°C/°F, km/h · m/s · kn · mph, hPa/inHg/mmHg, mm/in), «°C | °F» switch for visitors, time zone, refresh, recording. The browser remembers the visitor's choice without a cookie; instruments, charts, statistics and forecast convert everything. Climate indices such as frost days stay in °C by definition.</td></tr>
+<tr><th>Own sensors</th><td>Further readings with templates: soil temperature, soil moisture, leaf wetness, particulate matter PM2.5/PM10, CO₂, lightning, extra temperature and humidity probes, water temperature, water level – or free. Value from the station data (field name or #number), from an own file/address or by hand. Recorded every 5 minutes, chart and large display as blocks.</td></tr>
+<tr><th>Snow depth</th><td>Manual readings with date, time, snow depth, new snow and note. Chart «Snow depth per winter» (months selectable, new snow bars, greatest depth, days with snow cover), table of readings, ready-made page «Snow» in one click.</td></tr>
+<tr><th>Design & colours</th><td>13 designs with preview, all colours free, look of the instruments, light/dark, logo and header picture.</td></tr>
+<tr><th>Pages & menu</th><td>Order by dragging, menu on/off, sub-pages, new pages and links. Block editor: instruments (selection, order, own colours), charts (reading, period, type, colours), values, text with editor, picture, gallery, webcam, news, records, monthly values, sun/moon, contact, data use, own HTML code. Width: full, two thirds, half, one third.</td></tr>
+<tr><th>Texts</th><td>Change every fixed text of the website in every language, own footer text.</td></tr>
+<tr><th>Pictures</th><td>Upload (several at once), titles in three languages, albums, order.</td></tr>
+<tr><th>News</th><td>Posts with editor, picture, scheduled date and draft.</td></tr>
+<tr><th>Contact</th><td>Enter an e-mail address = contact form on (with spam protection).</td></tr>
+<tr><th>Data sharing</th><td>Choose a licence (CC BY 4.0, CC BY-SA, CC BY-NC, CC0, all rights reserved), JSON and CSV downloads, weather networks.</td></tr>
+<tr><th>Send data on</th><td>The website sends the readings by itself to Weather Underground, WOW (wow.meteo.be), PWSweather, Weathercloud, CWOP or your own address in Wunderground format – with a test button and the network's answer. AWEKAS: switch it on in your weather software (e.g. WsWin). Without visitors the cron job on <code>daten.php</code> is needed.</td></tr>
+<tr><th>Languages</th><td>German, English, French on/off, default language, admin language.</td></tr>
+<tr><th>Security & backup</th><td>Change user name and password, download and restore a backup.</td></tr></tbody></table>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/en-design.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-design.webp" alt="«Design & colours»: choose a design, view it with «Preview»" width="1000" height="625" loading="lazy"></a><figcaption>«Design & colours»: choose a design, view it with «Preview»</figcaption></figure><figure><a href="anleitung-bilder/en-seiten.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-seiten.webp" alt="«Pages & menu»: arrange, show/hide and set up blocks" width="1000" height="625" loading="lazy"></a><figcaption>«Pages & menu»: arrange, show/hide and set up blocks</figcaption></figure><figure><a href="anleitung-bilder/en-eigene.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-eigene.webp" alt="«Own sensors»: e.g. soil temperature or particulate matter" width="1000" height="625" loading="lazy"></a><figcaption>«Own sensors»: e.g. soil temperature or particulate matter</figcaption></figure><figure><a href="anleitung-bilder/en-schnee.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/en-schnee.webp" alt="«Snow depth»: enter manual readings" width="1000" height="625" loading="lazy"></a><figcaption>«Snow depth»: enter manual readings</figcaption></figure></div>
+<h2 id="en-aufzeichnung">6. Recording and cron job</h2>
+<p>WWV stores one line with all values every 5 minutes (<code>daten/verlauf/YYYY-MM-DD.csv</code>, about 8 MB per year) and daily values from it (<code>daten/tage.csv</code>). Long charts, records and the monthly statistics are made from these.</p>
+<p>Recording runs as soon as someone has opened the site. To avoid gaps at night, set up a <b>cron job</b>: in your web host's customer menu, have the address <code>https://www.your-site.com/weather/daten.php</code> called every 5 minutes. If your host does not offer this, free online services can call an address regularly.</p>
+
+<h2 id="en-https">7. HTTPS and empfang.php</h2>
+<p>Ecowitt and many compatible consoles can only send over plain <b>HTTP</b> (port 80). If your web space or Cloudflare redirects all requests to HTTPS, nothing arrives. Solution: set up an exception for <code>empfang.php</code> (Cloudflare: a rule for <code>*your-site.com/weather/empfang.php*</code> with «Always Use HTTPS» off and SSL «Flexible» or «Off» for this address only). All other pages stay encrypted.</p>
+
+<h2 id="en-update">8. Updating, backup, moving</h2>
+<div class="gut"><b>Updates are safe:</b> everything you enter and upload is stored only in the folders <code>daten/</code> and <code>bilder/</code>. An update replaces only program files; new settings get default values by themselves, and a backup is made automatically before every update.</div>
+<ul><li><b>New version with ZIP</b>: admin → «Update» → choose <code>wwv.zip</code> → «Install update».</li>
+<li><b>New version with <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b>: unzip the new <code>wwv.zip</code> into the website folder (overwrite), then <i>Upload all changed files</i> – <code>daten/</code> is never uploaded, and a check runs automatically at the end.</li>
+<li><b>New version without ZIP</b> (e.g. free web space): unzip <code>wwv.zip</code> and upload all files by FTP, overwriting – <b>except</b> the folders <code>daten/</code> and <code>bilder/</code>. The next call of <code>admin.php</code> switches everything over by itself.</li>
+<li><b>Automatic backups</b>: daily and before every update or import (admin → «Update»).</li>
+<li><b>Backup</b>: admin → Security & backup → «Download backup» (ZIP with settings, pages, news, readings and pictures).</li>
+<li><b>Moving</b>: upload the package to the new web space, create access, restore the backup.</li>
+<li><b>Forgot your password</b>: delete <code>daten/zugang.json</code> by FTP and open <code>admin.php</code> again.</li></ul>
+
+<h3 id="en-import">Importing old readings (WsWin, Cumulus, CSV)</h3>
+<p>Admin → <b>«Import old data»</b>. It explains step by step how to get the files from WsWin (File → Exporting … → «Export all month files», folder «Export»), from Cumulus (folder «data») or from any other program. The website recognises separator, decimal sign, date format, columns, units (also °F, inHg, mph) and the way rain is counted; you check the assignment in a preview. The import runs in small steps, even on free web space. Days with your own readings stay unchanged, and «Undo» removes the whole import again. Many files: copy them by FTP into the folder <code>daten/import</code>.</p>
+
+<h3 id="en-wetterbloecke">Weather blocks, archive and webcam time-lapse</h3><p>Since version 1.3 there are 17 weather blocks (in the page editor under «Add block»): forecast, severe weather warnings, weather report in words, year comparison, this day in past years, wind rose, year calendar, warming stripes, climate table, heating degree days, garden, feels-like values, snow depth, sun and moon, archive calendar, monthly report and webcam time-lapse. Forecast and warnings are fetched by your web space directly from the provider (Open-Meteo, Deutscher Wetterdienst, GeoSphere Austria, MET Norway – all free to use with attribution, which appears automatically) and cached. Everything else is calculated from your own readings; the longer the station records – or the more old data you import – the more meaningful. For the <b>time-lapse</b>, let your webcam software upload pictures with the date in the file name to a folder next to the website (e.g. <code>webcam/</code>) and enter that folder in the block. After an update to 1.3 the new pages «Climate» and «Archive» exist but are hidden – switch them on under «Pages & menu».</p>
+<h3 id="en-stationen">Several weather stations on one site</h3><p>Under «Stations» in the admin you add further stations (up to 20). Each has its own data source, location, readings and recording in <code>daten/stationen/&lt;id&gt;/</code>; the main station stays as it is. Visitors switch between the stations at the top of every page, the «Our stations» block shows them all with current values. Forecast, warnings, archive, statistics and climate always apply to the chosen station. Stations that send themselves (Ecowitt & co.) get the address <code>empfang.php?station=&lt;id&gt;</code> or their own ID (PASSKEY). Recording of all stations runs via <code>daten.php</code> (the usual cron job is enough).</p>
+<h3 id="en-extras">Guestbook, search, widget, kiosk and RSS</h3><p>Blocks «Guestbook» (entries only after your approval under Admin → Guestbook) and «Search» (pages and news). Under «Data release» you find the code for a small <b>weather widget</b> for other sites (<code>widget.php</code>), the <b>kiosk display</b> for a TV or wall tablet (<code>kiosk.php</code>, rotates with several stations) and the <b>RSS feed</b> (<code>rss.php</code>). Visitors can switch between light and dark in the footer (can be switched off under Design → Appearance). Ask questions about the template in the <a href="https://wetter-uesslingen.ch/?s=community&amp;k=wwv">forum</a>.</p>
+<h3 id="en-api">Data interface (API)</h3><p><code>api.php</code> describes all addresses for developers (<code>daten.php</code>, <code>verlauf.php</code>, CSV), every field with its unit, a real example from your station and example code for JavaScript, PHP, Python and Home Assistant. The page shows only what you have released under «Data sharing»; the link is on the «Data use» page.</p>
+<h2 id="en-dateien">9. Which file does what?</h2>
+<table><tbody>
+<tr><td><code>index.php</code></td><td>the website for visitors</td></tr><tr><td><code>admin.php</code></td><td>the admin</td></tr>
+<tr><td><code>daten.php</code></td><td>current values as JSON (instruments, live values); records</td></tr><tr><td><code>verlauf.php</code></td><td>values over time (charts) and CSV downloads</td></tr>
+<tr><td><code>empfang.php</code></td><td>reception for consoles that send themselves</td></tr><tr><td><code>kern/</code></td><td>the program – do not change</td></tr>
+<tr><td><code>designs/</code></td><td>the 13 designs (layout.php + design.css)</td></tr><tr><td><code>assets/</code></td><td>instruments, charts, scripts and basic look</td></tr>
+<tr><td><code>daten/</code></td><td>your settings and readings (protected)</td></tr><tr><td><code>bilder/</code></td><td>your uploaded pictures</td></tr></tbody></table>
+
+<h2 id="en-faq">10. FAQ</h2>
+<h3>«The file … does not exist»</h3><p>Your software uploads the file somewhere else. Check in the FTP program where it is and enter the path from the WWV folder, e.g. <code>../realtime.txt</code>.</p>
+<h3>«Data outdated»</h3><p>The file is no longer renewed – is your software running, is the PC on, does the FTP upload work? Our WetterWatchdog can restart a weather PC automatically.</p>
+<h3>Instruments show dashes</h3><p>The reading is switched off or the software does not deliver it. Under «Readings» you see on the right what is currently delivered.</p>
+<h3>No contact form e-mail</h3><p>Some free web spaces do not send e-mails (PHP <code>mail()</code>). Check the spam folder or ask the provider.</p>
+<h3>May I remove the copyright line?</h3><p>No – the line «Homepage template WWV · © Manuel Marmillod» in the footer stays. In return everything is free (see <code>LIZENZ.txt</code>).</p>
+</article>
+<article id="a-fr" lang="fr" hidden>
+<h1>Wetter-Webseite-Vorlage (WWV) – site pour stations météo</h1>
+<p class="lead">Un site complet pour votre station météo : 13 designs, admin avec éditeur de pages, actualités, galerie d'images, formulaire de contact, partage des données – sans base de données, en allemand, anglais et français. © 2026 Manuel Marmillod · gratuit</p>
+<nav class="inhalt"><b>Sommaire</b><ol>
+<li><a href="#fr-was">Qu'est-ce que WWV ?</a></li><li><a href="#fr-brauche">De quoi ai-je besoin ?</a></li><li><a href="#fr-hochladen">Téléverser et configurer</a></li>
+<li><a href="#fr-station">Relier station et logiciel</a></li><li><a href="#fr-admin">L'admin pas à pas</a></li><li><a href="#fr-aufzeichnung">Enregistrement et tâche cron</a></li>
+<li><a href="#fr-https">HTTPS et empfang.php</a></li><li><a href="#fr-update">Mise à jour, sauvegarde, déménagement</a></li><li><a href="#fr-dateien">Quel fichier fait quoi ?</a></li><li><a href="#fr-faq">Questions fréquentes</a></li></ol></nav>
+
+<h2 id="fr-was">1. Qu'est-ce que WWV ?</h2>
+<p>WWV est un paquet prêt à l'emploi pour le site de votre station météo. Vous téléversez un dossier sur votre hébergement, choisissez un mot de passe – et réglez tout le reste dans l'admin :</p>
+<ul><li><b>13 designs entièrement différents</b> (Tuiles, Cockpit, Journal, Alpin, Minimal, Nostalgie, Verre, Classique, Tableau de bord, Coloré, Ciel, Terminal, Carnet) – chacun avec sa mise en page et son menu, couleurs au choix.</li>
+<li><b>Instruments et graphiques en direct</b> (nos instruments et graphiques météo), valeurs actuelles, valeurs du jour, soleil et lune, records et statistiques mensuelles.</li>
+<li><b>Éditeur de pages</b> : chaque page se compose de blocs que vous déplacez, placez côte à côte et réglez. Pages et éléments de menu personnels, éditeur de texte avec images.</li>
+<li><b>Actualités, galerie, webcam, formulaire de contact, mentions légales</b> et une page <b>« Utilisation des données »</b> où vous décidez qui peut utiliser vos données et comment.</li>
+<li>Compatible avec presque toutes les stations : fichiers de WsWin, CumulusMX, Weather Display, WeeWX et Meteobridge, réception directe des consoles Ecowitt et compatibles, récupération chez Davis WeatherLink, Netatmo, Tempest, Ambient, Ecowitt.net et Weather Underground.</li>
+<li><b>Sans MySQL</b> : tout est dans des fichiers JSON et CSV du dossier <code>daten/</code>. Aucun cookie pour les visiteurs.</li></ul>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/fr-seite.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-seite.webp" alt="Le site (design 1 « Tuiles ») avec valeurs en direct, bulletin et instruments" width="1000" height="625" loading="lazy"></a><figcaption>Le site (design 1 « Tuiles ») avec valeurs en direct, bulletin et instruments</figcaption></figure><figure><a href="anleitung-bilder/handy.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/handy.webp" alt="Sur le mobile : designs « Alpin », « Coloré » et « Terminal »" width="900" height="568" loading="lazy"></a><figcaption>Sur le mobile : designs « Alpin », « Coloré » et « Terminal »</figcaption></figure></div>
+<figure><a href="anleitung-bilder/designs.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/designs.webp" alt="Les 13 designs – chacun avec sa mise en page et son menu, couleurs au choix" width="1100" height="823" loading="lazy"></a><figcaption>Les 13 designs – chacun avec sa mise en page et son menu, couleurs au choix</figcaption></figure>
+<h3 id="fr-lizenz">Gratuit pour les sites privés – et la seule contrepartie</h3><p>WWV est gratuit pour les <b>sites météo privés et non commerciaux</b> : pas de publicité, pas d'annonces payantes, pas d'abonnements, pas de vente. La raison : certaines sources intégrées ne sont gratuites que pour les sites non commerciaux – par exemple les prévisions Open-Meteo, où un site avec publicité est déjà considéré comme commercial. Un bouton de don, des liens vers d'autres sites météo et une liste de stations amies sont permis – ce n'est pas de la publicité. Vous le confirmez par une case à cocher lors de la première connexion à l'admin.</p><p>La seule contrepartie (LIZENZ.txt, point 8) : wetter-uesslingen.ch peut récupérer à intervalles raisonnables (au plus toutes les 10 minutes) les données météo de votre station, l'emplacement et tout ce qui s'y rapporte, ainsi que l'image de votre webcam, et les afficher sur sa carte météo et sa carte des webcams – toujours avec la source et un lien vers votre site, l'emplacement avec la précision réglée dans le bloc « Carte avec l'emplacement ». Les images webcam ne sont pas copiées, seulement affichées. Votre site s'annonce brièvement au plus une fois par jour ; ce qui est transmis exactement est visible dans l'admin sous « Utilisation des données ». Les données de vos visiteurs ne sont jamais transmises. Hébergement, domaine et exploitation sont à votre charge – aucune publicité de notre part, aucune transmission à des tiers.</p>
+<h2 id="fr-brauche">2. De quoi ai-je besoin ?</h2>
+<ul><li>Un <b>hébergement avec PHP 7.4 ou plus récent</b> (presque tous, y compris de nombreuses offres gratuites). Un nom de domaine est agréable, mais pas obligatoire. Pas encore d'hébergement ? → <a href="ANLEITUNG-WEBSPACE.html#fr">Guide pour débutants : hébergement gratuit, propre domaine et HTTPS</a>.</li>
+<li><b>Recommandé :</b> notre <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener"><b>WebWerkstatt</b></a> gratuite pour Windows – elle récupère le modèle, envoie tout automatiquement par FTP et <b>vérifie à la fin que tout fonctionne</b>. Gratuit aussi : <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> pour Windows – avec un gestionnaire de fichiers intégré (votre PC à gauche, le serveur à droite) qui décompresse aussi le fichier ZIP directement sur le serveur. Aucun autre programme FTP n'est donc nécessaire.</li>
+<li>Une <b>station météo</b> et – selon le modèle – un logiciel météo ou un compte chez le fabricant (voir section 4).</li></ul>
+
+<h2 id="fr-hochladen">3. Téléverser et configurer</h2>
+<div class="gut"><b>Le plus simple avec <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b> (gratuite, Windows) : <i>Site → Nouveau site</i> → modèle <b>« Modèle de site météo (WWV) »</b> → saisir l'accès FTP et l'adresse web → <i>Site → Envoyer tout le site</i>. WebWerkstatt transfère tous les fichiers puis vérifie d'elle-même : page d'accueil accessible, pas d'erreur PHP, mesures, admin et protection du mot de passe et des réglages. Lors des mises à jour, elle laisse toujours de côté le dossier <code>daten/</code> – vos réglages restent. Continuez à l'étape 3.</div>
+<div class="schritt"><b class="nr">1</b><div><p>Décompressez le fichier ZIP. Téléversez tout le dossier <code>wwv</code> sur votre hébergement – p. ex. pour qu'il soit accessible à <code>https://www.votre-site.ch/meteo/</code> (renommez le dossier à volonté), ou téléversez son <b>contenu</b> directement à la racine : le site météo devient alors votre page d'accueil.</p></div></div>
+<div class="schritt"><b class="nr">2</b><div><p>Les dossiers <code>daten</code> et <code>bilder</code> doivent être inscriptibles. C'est généralement déjà le cas. Sinon, dans le programme FTP : clic droit → droits d'accès → <code>755</code> (si cela ne suffit pas : <code>775</code>).</p></div></div>
+<div class="schritt"><b class="nr">3</b><div><p>Ouvrez <code>admin.php</code> dans le navigateur, p. ex. <code>https://www.votre-site.ch/meteo/admin.php</code>. La première fois, vous choisissez un nom d'utilisateur et un mot de passe.</p></div></div>
+<div class="schritt"><b class="nr">4</b><div><p>L'<b>aperçu</b> montre la liste des prochaines étapes. Suivez-la de haut en bas. Chaque section a un bouton <b>Aide</b> en haut à droite.</p></div></div>
+<p class="gut">Votre site est prêt sous <code>index.php</code> – p. ex. <code>https://www.votre-site.ch/meteo/</code>.</p>
+
+<h2 id="fr-station">4. Relier station et logiciel</h2>
+<figure><a href="anleitung-bilder/fr-station.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-station.webp" alt="Admin → « Station et logiciel » : nom, emplacement et logiciel météo" width="1000" height="625" loading="lazy"></a><figcaption>Admin → « Station et logiciel » : nom, emplacement et logiciel météo</figcaption></figure>
+<p>Dans l'admin, sous <b>« Station et logiciel »</b>, choisissez le fabricant, le modèle et la voie de données – le guide correspondant apparaît juste en dessous, avec les adresses de votre propre installation. Avec <b>« Tester les données »</b>, vous voyez immédiatement si des valeurs arrivent. Aperçu :</p>
+<table><thead><tr><th>Station</th><th>Voie la plus simple</th><th>Alternatives</th></tr></thead><tbody>
+<tr><td>Davis Vantage Pro2 / Vue avec WeatherLink Live, Console ou IP</td><td>API WeatherLink (clé API + secret de weatherlink.com)</td><td>CumulusMX, WeeWX, Meteobridge</td></tr>
+<tr><td>Davis avec enregistreur sur un PC</td><td>WsWin (awekas.txt) ou CumulusMX (realtime.txt) + FTP</td><td>Weather Display, WeeWX</td></tr>
+<tr><td>Ecowitt, Froggit, Sainlogic, Misol (Wi-Fi)</td><td>La console envoie directement à <code>empfang.php</code> (« Customized », protocole Ecowitt)</td><td>API Ecowitt.net, CumulusMX, WeeWX</td></tr>
+<tr><td>Bresser Wi-Fi</td><td>Serveur « Customized » (si proposé), sinon API Weather Underground</td><td>WeeWX</td></tr>
+<tr><td>Ambient Weather</td><td>« Customized Server » vers <code>empfang.php</code></td><td>API AmbientWeather.net</td></tr>
+<tr><td>Netatmo</td><td>votre propre app sur dev.netatmo.com (client ID, secret, refresh token)</td><td>–</td></tr>
+<tr><td>WeatherFlow Tempest</td><td>jeton personnel de tempestwx.com</td><td>WeeWX, Meteobridge</td></tr>
+<tr><td>Oregon, TFA, Technoline, La Crosse, Peet Bros (USB)</td><td>CumulusMX, Weather Display ou WsWin</td><td>WeeWX</td></tr>
+<tr><td>Fabrication maison, capteurs pro</td><td>WeeWX ou votre propre fichier JSON</td><td>Meteobridge</td></tr></tbody></table>
+<h3>Votre logiciel n'envoie pas de fichier ?</h3>
+<p>Utilisez alors notre programme gratuit <a href="https://wetter-uesslingen.ch/?s=programme#wetterupload" target="_blank" rel="noopener"><b>WetterUpload</b></a> pour Windows – nous le recommandons aussi pour WsWin. Faites écrire le fichier de données (p. ex. <code>awekas.txt</code>) dans un <b>petit dossier de données</b> à part et choisissez seulement ce dossier dans WetterUpload. WetterUpload envoie aussitôt par FTP chaque fichier modifié dans le dossier de WWV – avec démarrage automatique. Le site lui-même n'est pas surveillé : envoyez-le une fois à la main dans le gestionnaire de fichiers de WetterUpload (« Fichiers à la main »).</p>
+<h3>Votre propre fichier JSON</h3>
+<p>Tout logiciel capable d'écrire un fichier texte d'après un modèle peut aussi fournir ce format (heure en temps Unix ou en texte) :</p>
+<pre><code>{"zeit":"2026-12-05 14:30","temp":4.2,"feuchte":81,"druck":1018.4,"wind":12,"boe":25,"richtung":240,"regenHeute":1.2,"regenRate":0,"solar":120,"uv":1.1}</code></pre>
+
+<h2 id="fr-admin">5. L'admin pas à pas</h2>
+<figure><a href="anleitung-bilder/fr-uebersicht.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-uebersicht.webp" alt="Admin → « Aperçu » : prochaines étapes à cocher, mesures actuelles et contrôle de l'hébergement" width="1000" height="625" loading="lazy"></a><figcaption>Admin → « Aperçu » : prochaines étapes à cocher, mesures actuelles et contrôle de l'hébergement</figcaption></figure>
+<table><tbody>
+<tr><th>Station et logiciel</th><td>Nom, lieu, altitude, coordonnées, description ; fabricant, modèle, voie de données avec guide et test.</td></tr>
+<tr><th>Mesures</th><td>Activer/désactiver les mesures (ce qui est désactivé disparaît partout), unités (°C/°F, km/h · m/s · kn · mph, hPa/inHg/mmHg, mm/in), sélecteur « °C | °F » pour les visiteurs, fuseau horaire, actualisation, enregistrement. Le navigateur mémorise le choix du visiteur sans cookie ; instruments, graphiques, statistiques et prévisions convertissent tout. Les indices climatiques comme les jours de gel restent en °C par définition.</td></tr>
+<tr><th>Capteurs propres</th><td>D'autres mesures avec modèles : température et humidité du sol, humectation foliaire, particules PM2.5/PM10, CO₂, éclairs, sondes de température et d'humidité, température de l'eau, niveau – ou libre. Valeur des données de la station (nom de champ ou #numéro), d'un fichier/adresse propre ou à la main. Enregistrement toutes les 5 minutes, graphique et grand affichage en blocs.</td></tr>
+<tr><th>Hauteur de neige</th><td>Mesures manuelles avec date, heure, hauteur, neige fraîche et remarque. Graphique « Hauteur de neige par hiver » (mois au choix, neige fraîche, hauteur maximale, jours avec neige au sol), tableau des mesures, page « Neige » prête en un clic.</td></tr>
+<tr><th>Design et couleurs</th><td>13 designs avec aperçu, toutes les couleurs libres, apparence des instruments, clair/sombre, logo et image d'en-tête.</td></tr>
+<tr><th>Pages et menu</th><td>Ordre par glisser, menu oui/non, sous-pages, nouvelles pages et liens. Éditeur de blocs : instruments (choix, ordre, couleurs), graphiques (mesure, période, type, couleurs), valeurs, texte avec éditeur, image, galerie, webcam, actualités, records, valeurs mensuelles, soleil/lune, contact, utilisation des données, code HTML personnel. Largeur : pleine, deux tiers, moitié, un tiers.</td></tr>
+<tr><th>Textes</th><td>Modifier chaque texte fixe du site dans chaque langue, texte de pied de page.</td></tr>
+<tr><th>Images</th><td>Téléverser (plusieurs à la fois), titres en trois langues, albums, ordre.</td></tr>
+<tr><th>Actualités</th><td>Articles avec éditeur, image, date planifiée et brouillon.</td></tr>
+<tr><th>Contact</th><td>Saisir une adresse e-mail = formulaire de contact actif (avec protection anti-spam).</td></tr>
+<tr><th>Partage des données</th><td>Choisir une licence (CC BY 4.0, CC BY-SA, CC BY-NC, CC0, tous droits réservés), téléchargements JSON et CSV, réseaux météo.</td></tr>
+<tr><th>Transmettre les données</th><td>Le site envoie lui-même les mesures à Weather Underground, WOW (wow.meteo.be), PWSweather, Weathercloud, CWOP ou à une adresse propre au format Wunderground – avec bouton de test et réponse du réseau. AWEKAS : à activer dans le logiciel météo (p. ex. WsWin). Sans visiteurs, il faut la tâche cron sur <code>daten.php</code>.</td></tr>
+<tr><th>Langues</th><td>Allemand, anglais, français oui/non, langue standard, langue de l'admin.</td></tr>
+<tr><th>Sécurité et sauvegarde</th><td>Changer nom d'utilisateur et mot de passe, télécharger et restaurer une sauvegarde.</td></tr></tbody></table>
+
+<div class="bilder2"><figure><a href="anleitung-bilder/fr-design.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-design.webp" alt="« Design et couleurs » : choisir un design, le voir avec « Aperçu »" width="1000" height="625" loading="lazy"></a><figcaption>« Design et couleurs » : choisir un design, le voir avec « Aperçu »</figcaption></figure><figure><a href="anleitung-bilder/fr-seiten.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-seiten.webp" alt="« Pages et menu » : ordonner, afficher/masquer et régler les blocs" width="1000" height="625" loading="lazy"></a><figcaption>« Pages et menu » : ordonner, afficher/masquer et régler les blocs</figcaption></figure><figure><a href="anleitung-bilder/fr-eigene.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-eigene.webp" alt="« Capteurs propres » : p. ex. température du sol ou particules fines" width="1000" height="625" loading="lazy"></a><figcaption>« Capteurs propres » : p. ex. température du sol ou particules fines</figcaption></figure><figure><a href="anleitung-bilder/fr-schnee.webp" target="_blank" rel="noopener"><img src="anleitung-bilder/fr-schnee.webp" alt="« Hauteur de neige » : saisir les mesures manuelles" width="1000" height="625" loading="lazy"></a><figcaption>« Hauteur de neige » : saisir les mesures manuelles</figcaption></figure></div>
+<h2 id="fr-aufzeichnung">6. Enregistrement et tâche cron</h2>
+<p>WWV enregistre toutes les 5 minutes une ligne avec toutes les valeurs (<code>daten/verlauf/AAAA-MM-JJ.csv</code>, environ 8 Mo par an) et en tire les valeurs journalières (<code>daten/tage.csv</code>). Les longs graphiques, les records et les statistiques mensuelles en découlent.</p>
+<p>L'enregistrement fonctionne dès que quelqu'un a ouvert le site. Pour éviter les lacunes la nuit, créez une <b>tâche cron</b> : dans l'espace client de votre hébergeur, faites appeler l'adresse <code>https://www.votre-site.ch/meteo/daten.php</code> toutes les 5 minutes. Si votre hébergeur ne le propose pas, des services en ligne gratuits appellent une adresse régulièrement.</p>
+
+<h2 id="fr-https">7. HTTPS et empfang.php</h2>
+<p>Les consoles Ecowitt et beaucoup de compatibles ne peuvent envoyer qu'en <b>HTTP</b> simple (port 80). Si votre hébergement ou Cloudflare redirige tout vers HTTPS, rien n'arrive. Solution : créer une exception pour <code>empfang.php</code> (Cloudflare : une règle pour <code>*votre-site.ch/meteo/empfang.php*</code> avec « Always Use HTTPS » désactivé et SSL « Flexible » ou « Off » pour cette seule adresse). Toutes les autres pages restent chiffrées.</p>
+
+<h2 id="fr-update">8. Mise à jour, sauvegarde, déménagement</h2>
+<div class="gut"><b>Les mises à jour sont sûres :</b> tout ce que vous saisissez et envoyez se trouve uniquement dans les dossiers <code>daten/</code> et <code>bilder/</code>. Une mise à jour remplace seulement les fichiers du programme ; les nouveaux réglages reçoivent seuls des valeurs par défaut, et une sauvegarde est faite automatiquement avant chaque mise à jour.</div>
+<ul><li><b>Nouvelle version avec ZIP</b> : admin → « Mise à jour » → choisir <code>wwv.zip</code> → « Installer la mise à jour ».</li>
+<li><b>Nouvelle version avec <a href="https://wetter-uesslingen.ch/?s=programme#webwerkstatt" target="_blank" rel="noopener">WebWerkstatt</a></b> : décompressez le nouveau <code>wwv.zip</code> dans le dossier du site (écraser), puis <i>Envoyer tous les fichiers modifiés</i> – <code>daten/</code> n'est jamais envoyé, et un contrôle se fait automatiquement à la fin.</li>
+<li><b>Nouvelle version sans ZIP</b> (p. ex. hébergement gratuit) : décompresser <code>wwv.zip</code> et envoyer tous les fichiers par FTP en écrasant – <b>sauf</b> les dossiers <code>daten/</code> et <code>bilder/</code>. Au prochain appel de <code>admin.php</code>, tout se met à jour seul.</li>
+<li><b>Sauvegardes automatiques</b> : chaque jour et avant chaque mise à jour ou import (admin → « Mise à jour »).</li>
+<li><b>Sauvegarde</b> : admin → Sécurité et sauvegarde → « Télécharger la sauvegarde » (ZIP avec réglages, pages, actualités, mesures et images).</li>
+<li><b>Déménagement</b> : téléverser le paquet sur le nouvel hébergement, créer l'accès, restaurer la sauvegarde.</li>
+<li><b>Mot de passe oublié</b> : supprimer <code>daten/zugang.json</code> par FTP et rouvrir <code>admin.php</code>.</li></ul>
+
+<h3 id="fr-import">Reprendre d'anciennes mesures (WsWin, Cumulus, CSV)</h3>
+<p>Admin → <b>« Reprendre d'anciennes données »</b>. Vous y trouvez pas à pas comment obtenir les fichiers de WsWin (Fichier → Exporter … → « Exporter tous les fichiers mensuels », dossier « Export »), de Cumulus (dossier « data ») ou de tout autre logiciel. Le site reconnaît séparateur, décimale, format de date, colonnes, unités (aussi °F, inHg, mph) et le mode de comptage de la pluie ; vous contrôlez l'attribution dans un aperçu. La reprise se fait par petites étapes, même sur un hébergement gratuit. Les jours avec vos propres mesures restent inchangés, et « Annuler » retire tout l'import. Beaucoup de fichiers : copiez-les par FTP dans le dossier <code>daten/import</code>.</p>
+
+<h3 id="fr-wetterbloecke">Blocs météo, archives et accéléré webcam</h3><p>Depuis la version 1.3, il existe 17 blocs météo (dans l'éditeur de pages sous « Ajouter un bloc ») : prévisions, alertes météo, bulletin en mots, comparaison annuelle, ce jour les années passées, rose des vents, calendrier annuel, bandes de réchauffement, tableau climatique, degrés-jours, jardin, valeurs ressenties, hauteur de neige, soleil et lune, calendrier des archives, rapport mensuel et accéléré webcam. Prévisions et alertes sont récupérées par votre hébergement directement chez le fournisseur (Open-Meteo, Deutscher Wetterdienst, GeoSphere Austria, MET Norway – tous libres avec mention de la source, ajoutée automatiquement) et mises en cache. Tout le reste est calculé à partir de vos propres mesures ; plus la station enregistre longtemps – ou plus vous importez d'anciennes données –, plus c'est parlant. Pour l'<b>accéléré</b>, faites envoyer par votre logiciel de webcam les images avec la date dans le nom vers un dossier à côté du site (p. ex. <code>webcam/</code>) et indiquez ce dossier dans le bloc. Après une mise à jour vers 1.3, les nouvelles pages « Climat » et « Archives » existent mais sont masquées – activez-les sous « Pages et menu ».</p>
+<h3 id="fr-stationen">Plusieurs stations météo sur un site</h3><p>Sous « Stations » dans l'admin, vous ajoutez d'autres stations (jusqu'à 20). Chacune a sa source, son emplacement, ses mesures et son enregistrement dans <code>daten/stationen/&lt;identifiant&gt;/</code> ; la station principale reste inchangée. Les visiteurs passent d'une station à l'autre en haut de chaque page, le bloc « Nos stations » les montre toutes avec les valeurs actuelles. Prévisions, alertes, archives, statistiques et climat valent pour la station choisie. Les stations qui envoient elles-mêmes (Ecowitt & co) reçoivent l'adresse <code>empfang.php?station=&lt;identifiant&gt;</code> ou leur propre identifiant (PASSKEY). L'enregistrement de toutes les stations passe par <code>daten.php</code> (le cron habituel suffit).</p>
+<h3 id="fr-extras">Livre d'or, recherche, widget, kiosque et RSS</h3><p>Blocs « Livre d'or » (messages seulement après votre validation sous Admin → Livre d'or) et « Recherche » (pages et actualités). Sous « Partage des données », vous trouvez le code d'un petit <b>widget météo</b> pour d'autres sites (<code>widget.php</code>), l'<b>affichage kiosque</b> pour téléviseur ou tablette murale (<code>kiosk.php</code>, alterne entre plusieurs stations) et le <b>flux RSS</b> (<code>rss.php</code>). Les visiteurs peuvent passer de clair à sombre dans le pied de page (désactivable sous Design → Apparence). Posez vos questions dans le <a href="https://wetter-uesslingen.ch/?s=community&amp;k=wwv">forum</a>.</p>
+<h3 id="fr-api">Interface de données (API)</h3><p><code>api.php</code> décrit pour les développeurs toutes les adresses (<code>daten.php</code>, <code>verlauf.php</code>, CSV), chaque champ avec son unité, un exemple réel de votre station et du code d'exemple pour JavaScript, PHP, Python et Home Assistant. La page n'affiche que ce que vous avez libéré sous « Partage des données » ; le lien figure sur la page « Utilisation des données ».</p>
+<h2 id="fr-dateien">9. Quel fichier fait quoi ?</h2>
+<table><tbody>
+<tr><td><code>index.php</code></td><td>le site pour les visiteurs</td></tr><tr><td><code>admin.php</code></td><td>l'admin</td></tr>
+<tr><td><code>daten.php</code></td><td>valeurs actuelles en JSON (instruments, valeurs en direct) ; enregistre</td></tr><tr><td><code>verlauf.php</code></td><td>valeurs dans le temps (graphiques) et téléchargements CSV</td></tr>
+<tr><td><code>empfang.php</code></td><td>réception pour les consoles qui envoient elles-mêmes</td></tr><tr><td><code>kern/</code></td><td>le programme – ne pas modifier</td></tr>
+<tr><td><code>designs/</code></td><td>les 13 designs (layout.php + design.css)</td></tr><tr><td><code>assets/</code></td><td>instruments, graphiques, scripts et apparence de base</td></tr>
+<tr><td><code>daten/</code></td><td>vos réglages et mesures (protégé)</td></tr><tr><td><code>bilder/</code></td><td>vos images téléversées</td></tr></tbody></table>
+
+<h2 id="fr-faq">10. Questions fréquentes</h2>
+<h3>« Le fichier … n'existe pas »</h3><p>Votre logiciel envoie le fichier ailleurs. Vérifiez dans le programme FTP où il se trouve et saisissez le chemin depuis le dossier WWV, p. ex. <code>../realtime.txt</code>.</p>
+<h3>« Données périmées »</h3><p>Le fichier n'est plus renouvelé – votre logiciel tourne-t-il, le PC est-il allumé, l'envoi FTP fonctionne-t-il ? Notre WetterWatchdog peut redémarrer automatiquement un PC météo.</p>
+<h3>Les instruments affichent des tirets</h3><p>La mesure est désactivée ou le logiciel ne la fournit pas. Sous « Mesures », vous voyez à droite ce qui est fourni actuellement.</p>
+<h3>Pas d'e-mail du formulaire de contact</h3><p>Certains hébergements gratuits n'envoient pas d'e-mails (PHP <code>mail()</code>). Vérifiez le dossier spam ou demandez à l'hébergeur.</p>
+<h3>Puis-je retirer la ligne de copyright ?</h3><p>Non – la ligne « Modèle de site WWV · © Manuel Marmillod » du pied de page reste. En contrepartie, tout est gratuit (voir <code>LIZENZ.txt</code>).</p>
+</article>
+
+</main>
+<script>
+(function () {
+  var S = ['de', 'en', 'fr'], T = {"de": "Anleitung – WWV", "en": "Guide – WWV", "fr": "Guide – WWV"};
+  function waehle(s, merken) {
+    if (S.indexOf(s) < 0) s = 'de';
+    S.forEach(function (x) { var a = document.getElementById('a-' + x); if (a) a.hidden = x !== s;
+      var l = document.querySelector('.sprachen a[data-s="' + x + '"]'); if (l) l.className = x === s ? 'an' : ''; });
+    document.documentElement.lang = s; document.title = T[s];
+    if (merken && history.replaceState) history.replaceState(null, '', '#' + s);
+  }
+  function ausAdresse() { var h = (location.hash || '').slice(1); var s = h.slice(0, 2); return S.indexOf(s) >= 0 && (h.length === 2 || h.charAt(2) === '-') ? s : ''; }
+  var start = ausAdresse();
+  if (!start) { var n = (navigator.languages && navigator.languages[0] || navigator.language || 'de').slice(0, 2).toLowerCase(); start = S.indexOf(n) >= 0 ? n : (n === 'gs' ? 'de' : 'en'); }
+  waehle(start, false);
+  if (location.hash.length > 3) { var z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }
+  document.querySelectorAll('.sprachen a[data-s]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); waehle(a.getAttribute('data-s'), true); window.scrollTo(0, 0); }; });
+  window.addEventListener('hashchange', function () { var s = ausAdresse(); if (s) waehle(s, false); });
+})();
+</script>
+</body>
+</html>
