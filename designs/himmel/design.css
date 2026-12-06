@@ -1,0 +1,52 @@
+/* WWV · Design 11 «Himmel» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 20px; --ws-abstand: 18px; --ws-schrift: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --h1: #2b8fd6; --h2: #8ccaf2; --h3: #e8f5fd; }
+body.h-phase-morgen { --h1: #3b4a8f; --h2: #f08a6b; --h3: #ffd8a8; }
+body.h-phase-abend { --h1: #2e2563; --h2: #c2477a; --h3: #ffa45c; }
+body.h-phase-nacht { --h1: #050a1f; --h2: #13224d; --h3: #2a3d73; }
+body.h-trueb { --h1: #4b5a69; --h2: #7d8b98; --h3: #b7c2cc; }
+.h-himmel { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, var(--h1), var(--h2) 62%, var(--h3)); padding-bottom: clamp(40px, 9vw, 110px); }
+.h-leiste { position: relative; z-index: 3; max-width: var(--ws-max); margin: 0 auto; padding: 14px max(16px, 3vw); display: flex; align-items: center; gap: 16px; }
+.h-marke { flex: 0 1 auto; display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; margin-right: auto; min-width: 0; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.h-marke span { display: grid; min-width: 0; } .h-marke b { font-size: 1.05rem; } .h-marke small { opacity: .85; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; }
+.h-nav { display: flex; align-items: center; gap: 10px; }
+.h-nav .ws-menue { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; } .h-nav .ws-menue > li { position: relative; }
+.h-nav .ws-menue a { display: block; padding: 8px 11px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.h-nav .ws-menue a:hover { background: rgba(255,255,255,.18); } .h-nav .ws-menue a[aria-current] { background: rgba(255,255,255,.92); color: var(--h1); }
+.h-nav .ws-menue ul { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; list-style: none; margin: 4px 0 0; padding: 6px; background: rgba(12,34,51,.92); backdrop-filter: blur(10px); border-radius: 14px; z-index: 5; }
+.h-nav .ws-menue li:hover > ul, .h-nav .ws-menue li:focus-within > ul { display: block; }
+.h-nav .ws-sprachen a { color: #fff; }
+.h-knopf { display: none; font: inherit; font-weight: 600; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.h-titel { position: relative; z-index: 3; max-width: var(--ws-max); margin: 0 auto; padding: clamp(10px, 4vw, 40px) max(16px, 3vw) 0; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.h-titel h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -.02em; }
+.h-temp { margin: 0; font-size: clamp(4.5rem, 16vw, 9rem); font-weight: 200; line-height: 1; letter-spacing: -.05em; } .h-ort { margin: 4px 0 0; font-size: 1.15rem; opacity: .9; }
+.h-gestirn { position: absolute; z-index: 1; right: 12%; top: 30%; width: clamp(60px, 9vw, 120px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff7d6 0 45%, rgba(255,221,120,.6) 55%, transparent 70%); filter: blur(.5px); }
+.h-phase-morgen .h-gestirn { top: 62%; right: 18%; background: radial-gradient(circle, #ffe2b0 0 42%, rgba(255,150,90,.55) 55%, transparent 70%); }
+.h-phase-abend .h-gestirn { top: 66%; right: 70%; background: radial-gradient(circle, #ffd0a0 0 42%, rgba(255,110,80,.5) 55%, transparent 70%); }
+.h-phase-nacht .h-gestirn { top: 22%; width: clamp(40px, 6vw, 80px); background: radial-gradient(circle at 35% 35%, #f5f3e7 0 50%, transparent 52%); box-shadow: 0 0 40px rgba(245,243,231,.35); }
+.h-trueb .h-gestirn { opacity: .25; }
+.h-wolken { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.h-wolken i { position: absolute; display: block; width: 220px; height: 60px; border-radius: 60px; background: rgba(255,255,255,.55); filter: blur(6px); animation: h-zieh linear infinite; }
+.h-wolken i::before, .h-wolken i::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.h-wolken i::before { width: 110px; height: 90px; left: 30px; top: -45px; } .h-wolken i::after { width: 80px; height: 70px; left: 110px; top: -30px; }
+.h-wolken i:nth-child(1) { top: 28%; left: -260px; animation-duration: 95s; } .h-wolken i:nth-child(2) { top: 55%; left: -260px; animation-duration: 140s; animation-delay: -60s; transform: scale(.7); opacity: .8; }
+.h-wolken i:nth-child(3) { top: 12%; left: -260px; animation-duration: 120s; animation-delay: -30s; transform: scale(.55); opacity: .7; } .h-wolken i:nth-child(4) { top: 70%; left: -260px; animation-duration: 170s; animation-delay: -110s; transform: scale(1.2); opacity: .5; }
+.h-phase-nacht .h-wolken i { background: rgba(170,185,220,.18); } .h-trueb .h-wolken i { background: rgba(225,232,238,.75); }
+@keyframes h-zieh { to { translate: calc(100vw + 520px) 0; } }
+.h-sterne { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 25% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 30%, #fff, transparent), radial-gradient(1px 1px at 55% 75%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 15%, #fff, transparent), radial-gradient(1px 1px at 85% 50%, #fff, transparent), radial-gradient(1px 1px at 92% 82%, #fff, transparent), radial-gradient(1.2px 1.2px at 33% 88%, #fff, transparent); animation: h-funkel 4s ease-in-out infinite alternate; }
+@keyframes h-funkel { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .h-wolken i, .h-sterne { animation: none; } }
+.h-haupt { position: relative; z-index: 4; max-width: var(--ws-max); margin: clamp(-90px, -7vw, -30px) auto 0; padding: 0 max(16px, 3vw) 40px; }
+.h-haupt .ws-block { background: var(--ws-flaeche); border: 1px solid var(--ws-rand); border-radius: var(--ws-radius); padding: 20px; box-shadow: 0 10px 30px rgba(12,34,51,.08); }
+.h-haupt .ws-b-begruessung .ws-gruss-temp { display: none; }
+.h-haupt .ws-b-instrumente { background: linear-gradient(160deg, var(--h1), color-mix(in srgb, var(--h2) 70%, var(--h1))); border: 0; color: #fff; }
+.h-haupt .ws-b-instrumente .ws-block-titel { color: #fff; }
+.h-haupt .ws-stationwahl a[aria-current] { background: var(--h1); border-color: var(--h1); }
+.h-fuss { background: var(--ws-flaeche); border-top: 1px solid var(--ws-rand); } .h-fuss .ws-fuss-innen { max-width: var(--ws-max); margin: 0 auto; padding: 20px max(16px, 3vw); }
+@media (max-width: 1100px) {
+  .h-knopf { display: inline-block; }
+  .h-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: rgba(12,34,51,.94); backdrop-filter: blur(10px); padding: 10px max(16px, 3vw) 16px; z-index: 6; }
+  .h-nav.ist-offen { display: flex; } .h-nav .ws-menue { flex-direction: column; } .h-nav .ws-menue ul { display: block; position: static; background: none; padding: 0 0 0 14px; }
+}
+html.ws-modus-dunkel { --ws-grund: #08131d; --ws-flaeche: #0f1f2c; --ws-text: #e2edf5; --ws-leise: #8ea7ba; --ws-rand: #1b3142; }
+@media (prefers-color-scheme: dark) { html.ws-modus-auto { --ws-grund: #08131d; --ws-flaeche: #0f1f2c; --ws-text: #e2edf5; --ws-leise: #8ea7ba; --ws-rand: #1b3142; } }
