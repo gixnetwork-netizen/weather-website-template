@@ -34,7 +34,7 @@ Free of charge, source code open to read and adapt – **© 2026 Manuel Marmillo
 - ✅ Keep the copyright notice and the small «© Manuel Marmillod» line
 - ✅ Pass on only unchanged, complete and free, with a link to the author
 - ❌ No selling or building into commercial products without written permission
-- 🔁 **The only thing in return (point 8):** your site registers itself at most once a day with [wetter-uesslingen.ch](https://wetter-uesslingen.ch) and your station's weather data (and webcam image, if any) may be shown on its weather map – always with credit and a link to your site. No visitor data, e-mails or passwords are ever sent.
+- 🔁 **The only thing in return (point 8):** [wetter-uesslingen.ch](https://wetter-uesslingen.ch) may fetch your station's current weather data continuously (usually every 5–10 minutes, like weather networks such as AWEKAS do) and show it – and your webcam image, if any – on its weather map, always with credit and a link to your site. Your site also registers itself about once a day. No visitor data, e-mails or passwords are ever sent.
 
 This is free, source-available software under its own licence (not an OSI open-source licence). Third-party parts keep their own licences (e.g. Leaflet: BSD-2-Clause, see `assets/leaflet/LICENSE.txt`).
 

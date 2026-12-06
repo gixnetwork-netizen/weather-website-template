@@ -41,14 +41,14 @@ von Manuel Marmillod selbst entwickelt.
    oder kommerziell betrieben wird:
    - die Wetterdaten Ihrer Station, den eingetragenen Standort (Ort, Koordinaten, Höhe)
      und alles, was dazugehört (Name der Station, Messgrössen), in vernünftigen
-     Abständen – höchstens alle 10 Minuten – abzurufen und auf der Wetterkarte von
+     Abständen – laufend, in der Regel alle 5–10 Minuten – abzurufen und auf der Wetterkarte von
      wetter-uesslingen.ch zu zeigen;
    - Ihr Webcam-Bild, falls Sie eine Webcam in die WWV eingebunden haben, auf der
      Webcam-Karte einzublenden. Das Bild wird nicht kopiert, sondern direkt von Ihrer
      Seite geladen;
    - immer mit Quellenangabe und Link auf Ihre Seite. Der Standort wird so genau
      gezeigt, wie Sie es im Block «Karte mit dem Standort» eingestellt haben.
-   Dazu meldet sich Ihre Seite höchstens einmal am Tag kurz bei wetter-uesslingen.ch an
+   Damit wetter-uesslingen.ch Ihre Seite kennt, meldet sie sich zusätzlich etwa einmal am Tag an
    (Adresse der Seite, Name der Station, Standort, Messgrössen, Webcam-Adresse).
    Daten Ihrer Besucher, E-Mail-Adressen oder Passwörter werden nie übermittelt.
    Webspace, Domain und Betrieb Ihrer Seite liegen bei Ihnen. Keine Werbung, keine
@@ -87,13 +87,13 @@ by Manuel Marmillod himself.
    wetter-uesslingen.ch is run privately or commercially:
    - to fetch the weather data of your station, the location you entered (place,
      coordinates, altitude) and everything that belongs to it (station name, readings)
-     at reasonable intervals – at most every 10 minutes – and show them on the weather
+     at reasonable intervals – continuously, usually every 5–10 minutes – and show them on the weather
      map of wetter-uesslingen.ch;
    - to show your webcam picture on the webcam map if you have included a webcam in WWV.
      The picture is not copied but loaded directly from your site;
    - always with attribution and a link to your site. The location is shown as precisely
      as you set it in the «Map with the location» block.
-   For this, your site registers briefly with wetter-uesslingen.ch at most once a day
+   So that wetter-uesslingen.ch knows your site, it also registers about once a day
    (site address, station name, location, readings, webcam address). Data of your
    visitors, e-mail addresses or passwords are never transmitted. Web space, domain and
    running your site are up to you. No advertising, nothing passed on to third parties.
@@ -134,15 +134,15 @@ développés par Manuel Marmillod lui-même.
    exploité à titre privé ou commercial :
    - à récupérer les données météo de votre station, l'emplacement saisi (lieu,
      coordonnées, altitude) et tout ce qui s'y rapporte (nom de la station, mesures) à
-     intervalles raisonnables – au plus toutes les 10 minutes – et à les afficher sur la
+     intervalles raisonnables – en continu, en général toutes les 5 à 10 minutes – et à les afficher sur la
      carte météo de wetter-uesslingen.ch ;
    - à afficher l'image de votre webcam sur la carte des webcams si vous avez intégré une
      webcam dans WWV. L'image n'est pas copiée, elle est chargée directement depuis
      votre site ;
    - toujours avec mention de la source et lien vers votre site. L'emplacement est
      affiché avec la précision réglée dans le bloc « Carte avec l'emplacement ».
-   Pour cela, votre site s'annonce brièvement auprès de wetter-uesslingen.ch au plus une
-   fois par jour (adresse du site, nom de la station, emplacement, mesures, adresse de la
+   Pour que wetter-uesslingen.ch connaisse votre site, celui-ci s'annonce en plus environ
+   une fois par jour (adresse du site, nom de la station, emplacement, mesures, adresse de la
    webcam). Les données de vos visiteurs, adresses e-mail ou mots de passe ne sont jamais
    transmis. Hébergement, domaine et exploitation de votre site sont à votre charge. Pas
    de publicité, aucune transmission à des tiers. Beaucoup de plaisir avec votre modèle !
