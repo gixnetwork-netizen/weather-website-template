@@ -1,0 +1,5 @@
+# nur Bilder ausliefern, keine Skripte ausführen
+<FilesMatch "\.(php|phtml|php\d|phar|cgi|pl|py|sh|htaccess)$">
+Require all denied
+</FilesMatch>
+Options -Indexes
