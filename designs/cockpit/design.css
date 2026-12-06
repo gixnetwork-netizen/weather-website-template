@@ -1,0 +1,45 @@
+/* WWV · Design 2 «Cockpit» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 12px; --ws-abstand: 16px; --ws-schrift: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --ws-titelschrift: "Segoe UI", system-ui, sans-serif; }
+body { background: radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--ws-akzent) 14%, transparent), transparent 60%), var(--ws-grund); background-attachment: fixed; }
+.c-rahmen { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+.c-seite { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--ws-kopf); color: var(--ws-kopftext); border-right: 1px solid var(--ws-rand); padding: 18px 14px; display: flex; flex-direction: column; gap: 18px; }
+.c-oben { display: flex; align-items: center; gap: 10px; }
+.c-marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; flex: 1; }
+.c-marke span { display: grid; min-width: 0; } .c-marke b { font-size: 1rem; letter-spacing: .02em; } .c-marke small { color: var(--ws-leise); font-size: .78rem; }
+.c-logo { width: 36px; height: 36px; object-fit: contain; }
+.c-punkt { width: 14px; height: 14px; border-radius: 50%; background: var(--ws-akzent); box-shadow: 0 0 12px var(--ws-akzent), 0 0 30px color-mix(in srgb, var(--ws-akzent) 60%, transparent); flex: none; }
+.c-knopf { display: none; background: none; border: 1px solid var(--ws-rand); color: inherit; font-size: 1.2rem; border-radius: 10px; width: 42px; height: 42px; cursor: pointer; }
+.c-nav { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+.c-nav .ws-menue { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.c-nav .ws-menue ul { list-style: none; margin: 2px 0 4px 14px; padding: 0; display: grid; gap: 2px; }
+.c-nav .ws-menue a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ws-leise); text-decoration: none; font-weight: 500; border-left: 3px solid transparent; }
+.c-nav .ws-menue a:hover { color: var(--ws-kopftext); background: color-mix(in srgb, var(--ws-akzent) 8%, transparent); }
+.c-nav .ws-menue a[aria-current] { color: var(--ws-kopftext); background: color-mix(in srgb, var(--ws-akzent) 14%, transparent); border-left-color: var(--ws-akzent); }
+.c-live { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--ws-rand); border-radius: 12px; background: color-mix(in srgb, var(--ws-flaeche) 70%, transparent); }
+.c-live div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .c-live span { color: var(--ws-leise); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.c-live b { color: var(--ws-akzent); font-variant-numeric: tabular-nums; text-shadow: 0 0 10px color-mix(in srgb, var(--ws-akzent) 45%, transparent); }
+.c-live .ws-stand { margin: 2px 0 0; font-size: .75rem; }
+.c-seite .ws-sprachen { margin-top: auto; }
+.c-haupt { min-width: 0; padding: 0 clamp(14px, 3vw, 32px) 30px; }
+.c-leiste { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 16px; border-bottom: 1px solid var(--ws-rand); margin-bottom: 20px; }
+.c-leiste h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: .01em; }
+.c-uhr { font: 600 1.4rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ws-akzent); text-shadow: 0 0 12px color-mix(in srgb, var(--ws-akzent) 50%, transparent); }
+.c-haupt .ws-block { background: linear-gradient(180deg, color-mix(in srgb, var(--ws-flaeche) 96%, #fff 4%), var(--ws-flaeche)); border: 1px solid var(--ws-rand); border-radius: var(--ws-radius); padding: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.25); }
+.c-haupt .ws-block-titel { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-leise); font-weight: 600; }
+.c-haupt .ws-b-begruessung .ws-gruss-temp { color: var(--ws-akzent); text-shadow: 0 0 24px color-mix(in srgb, var(--ws-akzent) 45%, transparent); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 600; }
+.c-haupt .ws-b-instrumente { padding: 8px; } .c-haupt .ws-b-instrumente .wu-instrumente { background: transparent; }
+.c-haupt .ws-b-werte, .c-haupt .ws-b-sonne, .c-haupt .ws-b-diagrammwahl { background: none; border: 0; box-shadow: none; padding: 0; }
+.c-haupt .ws-werte-kurz .ws-wert, .c-haupt .ws-sonne > div { background: var(--ws-flaeche); }
+.c-haupt .ws-werte-kurz .ws-wert-zahl { color: var(--ws-akzent); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.c-haupt .ws-tabelle-rahmen { border-color: var(--ws-rand); }
+.c-haupt .ws-zeitraum a[aria-current] { color: #04111a; }
+.c-haupt .ws-knopf { color: #04111a; }
+.ws-design-cockpit .ws-max b { color: #fb7185; } .ws-design-cockpit .ws-min b { color: #60a5fa; }
+.c-fuss { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--ws-rand); }
+@media (max-width: 920px) {
+  .c-rahmen { grid-template-columns: 1fr; }
+  .c-seite { position: sticky; top: 0; height: auto; z-index: 60; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--ws-rand); }
+  .c-knopf { display: block; }
+  .c-nav { display: none; } .c-nav.ist-offen { display: flex; }
+}
+html.ws-modus-hell { --ws-grund: #eef2f7; --ws-flaeche: #ffffff; --ws-text: #0f172a; --ws-leise: #64748b; --ws-rand: #dbe3ee; --ws-kopf: #0f172a; --ws-kopftext: #e2e8f0; }
