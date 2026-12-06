@@ -1,0 +1,36 @@
+/* WWV · Design 12 «Terminal» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 2px; --ws-abstand: 16px; --ws-schrift: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; --ws-titelschrift: var(--ws-schrift); --t-glow: 0 0 6px color-mix(in srgb, var(--ws-akzent) 55%, transparent); }
+body { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ws-grund) 80%, var(--ws-akzent) 6%), var(--ws-grund) 75%); text-shadow: var(--t-glow); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 200; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.t-rahmen { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-width: 0; grid-template-areas: "kopf kopf" "nav haupt" "nav fuss"; min-height: 100vh; max-width: 1400px; margin: 0 auto; }
+.t-kopf { grid-area: kopf; display: flex; align-items: center; gap: 12px; padding: 14px max(16px, 2vw); border-bottom: 1px dashed var(--ws-rand); }
+.t-marke { color: var(--ws-text); text-decoration: none; margin-right: auto; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-prompt { color: var(--ws-akzent); } .t-marke b { font-weight: 700; }
+.t-knopf { display: none; flex: none; white-space: nowrap; font: inherit; color: var(--ws-akzent); background: none; border: 0; cursor: pointer; text-shadow: inherit; }
+.t-nav { grid-area: nav; padding: 18px max(16px, 2vw); border-right: 1px dashed var(--ws-rand); }
+.t-nav .ws-menue { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 2px; }
+.t-nav .ws-menue a { display: block; color: var(--ws-text); text-decoration: none; padding: 4px 6px; }
+.t-nav .ws-menue a::before { content: "./"; color: var(--ws-leise); }
+.t-nav .ws-menue a:hover, .t-nav .ws-menue a[aria-current] { background: var(--ws-akzent); color: var(--ws-grund); text-shadow: none; }
+.t-nav .ws-menue a[aria-current]::before, .t-nav .ws-menue a:hover::before { color: var(--ws-grund); }
+.t-nav .ws-menue ul { list-style: none; padding: 0 0 0 16px; margin: 0; }
+.t-nav .ws-sprachen a { color: var(--ws-akzent); }
+.t-haupt { grid-area: haupt; padding: 20px max(16px, 2.5vw) 40px; min-width: 0; }
+.t-seitentitel { overflow-wrap: anywhere; font-size: clamp(1.2rem, 3vw, 1.7rem); margin: 0 0 18px; color: var(--ws-akzent); }
+.t-cursor { animation: t-blink 1.05s steps(1) infinite; margin-left: 4px; } @keyframes t-blink { 50% { opacity: 0; } }
+.t-haupt .ws-block { border: 1px solid var(--ws-rand); background: color-mix(in srgb, var(--ws-flaeche) 85%, transparent); padding: 16px; position: relative; }
+.t-haupt .ws-block-titel { text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; color: var(--ws-akzent); }
+.t-haupt .ws-block-titel::before { content: "== "; color: var(--ws-leise); } .t-haupt .ws-block-titel::after { content: " =="; color: var(--ws-leise); }
+.t-haupt a { color: var(--ws-akzent); }
+.t-haupt .ws-knopf, .t-haupt button { font-family: inherit; border-radius: 0; }
+.t-haupt .ws-gruss-temp { color: var(--ws-akzent); }
+.t-haupt .ws-tabelle th, .t-haupt .ws-tabelle td { border-color: var(--ws-rand); }
+.t-fuss { grid-area: fuss; border-top: 1px dashed var(--ws-rand); } .t-fuss .ws-fuss-innen { padding: 16px max(16px, 2.5vw); color: var(--ws-leise); }
+@media (prefers-reduced-motion: reduce) { .t-cursor { animation: none; } }
+@media (max-width: 860px) {
+  .t-rahmen { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kopf" "nav" "haupt" "fuss"; }
+  .t-knopf { display: inline-block; } .t-nav { display: none; border-right: 0; border-bottom: 1px dashed var(--ws-rand); } .t-nav.ist-offen { display: block; }
+}
+/* hell = Bernstein auf Papier (alter Drucker) */
+html.ws-modus-hell { --ws-grund: #f6f1e3; --ws-flaeche: #fbf7ec; --ws-text: #3b2b08; --ws-leise: #8a7546; --ws-rand: #d9cba3; --ws-akzent: #b45309; --ws-kopf: #f6f1e3; --ws-kopftext: #3b2b08; }
+html.ws-modus-hell body { text-shadow: none; } html.ws-modus-hell body::after { opacity: .25; }
