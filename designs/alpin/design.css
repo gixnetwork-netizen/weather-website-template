@@ -1,0 +1,43 @@
+/* WWV · Design 4 «Alpin» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 20px; --ws-abstand: 20px; --ws-schrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --ws-titelschrift: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.a-held { position: relative; min-height: 300px; color: #fff; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(5,20,32,.55), rgba(5,20,32,.05) 40%, rgba(5,20,32,.65)), var(--a-bild, linear-gradient(160deg, #0b2233, #1d5f86 55%, #9cc9df)) center / cover no-repeat; }
+.a-held-gross { min-height: min(78vh, 720px); }
+.a-leiste { position: relative; z-index: 20; display: flex; align-items: center; gap: 18px; max-width: var(--ws-max); width: 100%; margin: 0 auto; padding: 14px max(16px, 3vw); }
+.a-marke { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-right: auto; text-shadow: 0 1px 8px rgba(0,0,0,.4); font-size: 1.1rem; }
+.a-logo { width: 38px; height: 38px; object-fit: contain; }
+.a-nav { display: flex; align-items: center; gap: 12px; }
+.a-nav .ws-menue { list-style: none; margin: 0; padding: 4px; display: flex; gap: 2px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.a-nav .ws-menue > li { position: relative; }
+.a-nav .ws-menue a { display: block; padding: 7px 14px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 500; font-size: .93rem; white-space: nowrap; }
+.a-nav .ws-menue a:hover { background: rgba(255,255,255,.18); }
+.a-nav .ws-menue a[aria-current] { background: #fff; color: var(--ws-kopf); }
+.a-nav .ws-menue ul { display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 190px; list-style: none; margin: 0; padding: 6px; border-radius: 14px; background: rgba(11,34,51,.92); backdrop-filter: blur(12px); }
+.a-nav .ws-menue li:hover > ul, .a-nav .ws-menue li:focus-within > ul { display: block; }
+.a-nav .ws-sprachen a { color: #fff; }
+.a-knopf { display: none; font: inherit; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px; cursor: pointer; backdrop-filter: blur(10px); }
+.a-held-text { margin-top: auto; max-width: var(--ws-max); width: 100%; margin-left: auto; margin-right: auto; padding: 20px max(16px, 3vw) 34px; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
+.a-ort { margin: 0; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; opacity: .92; }
+.a-temp { margin: 4px 0 0; font: 200 clamp(4.5rem, 16vw, 9rem)/1 var(--ws-titelschrift); letter-spacing: -.04em; }
+.a-unter { margin: 6px 0 0; font-size: 1.15rem; max-width: 50ch; }
+.a-seitentitel { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 300; letter-spacing: -.02em; }
+.a-haupt { position: relative; z-index: 2; max-width: var(--ws-max); margin: -26px auto 0; padding: 0 max(16px, 3vw) 40px; }
+.a-haupt .ws-block { background: var(--ws-flaeche); border-radius: var(--ws-radius); padding: 20px; box-shadow: 0 1px 2px rgba(11,34,51,.06), 0 16px 40px rgba(11,34,51,.08); }
+.a-haupt .ws-block-titel { font-weight: 600; }
+.a-haupt .ws-b-begruessung .ws-gruss-temp { display: none; }   /* steht schon gross im Titelbild */
+.a-haupt .ws-b-werte, .a-haupt .ws-b-sonne, .a-haupt .ws-b-diagrammwahl { background: none; box-shadow: none; padding: 0; }
+.a-haupt .ws-werte-kurz .ws-wert, .a-haupt .ws-sonne > div { border: 0; box-shadow: 0 1px 2px rgba(11,34,51,.06), 0 10px 26px rgba(11,34,51,.07); }
+.a-haupt .ws-b-werte:first-child { margin-top: 0; }
+.a-fuss { background: var(--ws-kopf); color: var(--ws-kopftext); }
+.a-fuss a { color: inherit; } .a-fuss .ws-fuss-innen { max-width: var(--ws-max); margin: 0 auto; padding: 24px max(16px, 3vw); }
+.a-fuss .ws-fuss-copy, .a-fuss .ws-fuss-station { opacity: .85; }
+@media (max-width: 1000px) {
+  .a-knopf { display: inline-block; }
+  .a-nav { display: none; position: absolute; top: 100%; left: max(16px, 3vw); right: max(16px, 3vw); flex-direction: column; align-items: stretch; padding: 10px; border-radius: 18px; background: rgba(11,34,51,.94); backdrop-filter: blur(12px); }
+  .a-nav.ist-offen { display: flex; }
+  .a-nav .ws-menue { flex-direction: column; background: none; border: 0; border-radius: 0; } .a-nav .ws-menue a { border-radius: 10px; }
+  .a-nav .ws-menue ul { display: block; position: static; background: none; padding: 0 0 0 14px; }
+}
+html.ws-modus-dunkel { --ws-grund: #08151f; --ws-flaeche: #0f2130; --ws-text: #e6eef4; --ws-leise: #8fa8bb; --ws-rand: #1c3446; }
+@media (prefers-color-scheme: dark) { html.ws-modus-auto { --ws-grund: #08151f; --ws-flaeche: #0f2130; --ws-text: #e6eef4; --ws-leise: #8fa8bb; --ws-rand: #1c3446; } }
+.a-fuss .ws-fuss-innen { color: inherit; opacity: .9; }
