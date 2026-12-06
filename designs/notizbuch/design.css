@@ -1,0 +1,36 @@
+/* WWV · Design 13 «Notizbuch» · © 2026 Manuel Marmillod · https://marmillod.email */
+:root { --ws-radius: 3px; --ws-abstand: 22px; --ws-schrift: "Segoe UI", "Avenir Next", system-ui, -apple-system, Roboto, sans-serif;
+  --ws-titelschrift: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", "Marker Felt", cursive; --nb-linie: #c9d9ea; --nb-rand: #f0a8a8; --nb-zettel: #fff3a8; --nb-band: rgba(255,255,255,.55); }
+body { background-color: var(--ws-grund); background-image: linear-gradient(90deg, transparent calc(max(16px, 4vw) + 34px), var(--nb-rand) calc(max(16px, 4vw) + 34px) calc(max(16px, 4vw) + 36px), transparent calc(max(16px, 4vw) + 36px)), repeating-linear-gradient(180deg, transparent 0 31px, var(--nb-linie) 31px 32px); background-attachment: local; }
+.nb-kopf { max-width: var(--ws-max); margin: 0 auto; padding: 22px max(16px, 4vw) 6px calc(max(16px, 4vw) + 50px); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; position: relative; }
+.nb-marke { display: flex; align-items: center; gap: 12px; color: var(--ws-text); text-decoration: none; margin-right: auto; min-width: 0; }
+.nb-marke span { display: grid; min-width: 0; } .nb-marke b { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.1 var(--ws-titelschrift); } .nb-marke small { color: var(--ws-leise); font-size: .85rem; }
+.nb-logo { width: 48px; height: 48px; object-fit: contain; transform: rotate(-4deg); }
+.nb-nav { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.nb-nav .ws-menue { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; } .nb-nav .ws-menue > li { position: relative; }
+.nb-nav .ws-menue a { display: block; padding: 6px 14px 8px; color: var(--ws-text); text-decoration: none; font: 600 1.05rem/1.2 var(--ws-titelschrift); background: color-mix(in srgb, var(--ws-flaeche) 80%, var(--nb-zettel)); border: 1px solid var(--ws-rand); border-bottom: 0; border-radius: 10px 10px 0 0; transform: rotate(-1deg); }
+.nb-nav .ws-menue > li:nth-child(even) > a { transform: rotate(1deg); background: color-mix(in srgb, var(--ws-flaeche) 80%, #cdeffd); }
+.nb-nav .ws-menue a[aria-current], .nb-nav .ws-menue a:hover { background: var(--ws-akzent); color: #fff; }
+.nb-nav .ws-menue ul { display: none; position: absolute; top: 100%; left: 0; min-width: 180px; list-style: none; margin: 0; padding: 6px; background: var(--ws-flaeche); border: 1px solid var(--ws-rand); box-shadow: 3px 4px 0 rgba(0,0,0,.08); z-index: 5; }
+.nb-nav .ws-menue li:hover > ul, .nb-nav .ws-menue li:focus-within > ul { display: block; } .nb-nav .ws-menue ul a { transform: none; border: 0; background: none; border-radius: 0; }
+.nb-knopf { display: none; font: 600 1rem var(--ws-titelschrift); background: var(--nb-zettel); border: 0; padding: 8px 14px; cursor: pointer; transform: rotate(-2deg); box-shadow: 2px 3px 0 rgba(0,0,0,.12); color: #2b2a33; }
+.nb-haupt { max-width: var(--ws-max); margin: 0 auto; padding: 18px max(16px, 4vw) 50px calc(max(16px, 4vw) + 50px); }
+.nb-seitentitel { font: 700 clamp(1.8rem, 5vw, 2.8rem)/1.15 var(--ws-titelschrift); margin: 6px 0 22px; color: var(--ws-akzent); text-decoration: underline wavy color-mix(in srgb, var(--ws-akzent) 50%, transparent) 2px; text-underline-offset: 8px; }
+.nb-haupt .ws-block { background: var(--ws-flaeche); border: 1px solid var(--ws-rand); padding: 22px 20px 18px; box-shadow: 3px 5px 0 rgba(0,0,0,.06), 0 10px 24px rgba(0,0,0,.05); position: relative; }
+.nb-haupt .ws-block::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; margin-left: -55px; background: var(--nb-band); border: 1px solid rgba(0,0,0,.05); transform: rotate(-3deg); backdrop-filter: blur(1px); }
+.nb-haupt .ws-bloecke > .ws-block:nth-child(odd) { transform: rotate(-.35deg); } .nb-haupt .ws-bloecke > .ws-block:nth-child(even) { transform: rotate(.35deg); }
+.nb-haupt .ws-block-titel { font: 700 1.35rem/1.2 var(--ws-titelschrift); color: var(--ws-akzent); }
+.nb-haupt .ws-b-begruessung { background: var(--nb-zettel); border: 0; color: #2b2a33; }
+.nb-haupt .ws-b-begruessung .ws-gruss-titel, .nb-haupt .ws-b-begruessung .ws-gruss-temp { font-family: var(--ws-titelschrift); }
+.nb-haupt .ws-b-begruessung * { color: #2b2a33; }
+.nb-haupt .ws-b-instrumente, .nb-haupt .ws-b-werte, .nb-haupt .ws-b-diagrammwahl { background: none; border: 0; box-shadow: none; padding: 0; transform: none !important; } .nb-haupt .ws-b-instrumente::before, .nb-haupt .ws-b-werte::before, .nb-haupt .ws-b-diagrammwahl::before { display: none; }
+.nb-fuss .ws-fuss-innen { max-width: var(--ws-max); margin: 0 auto; padding: 20px max(16px, 4vw) 30px calc(max(16px, 4vw) + 50px); font-family: var(--ws-titelschrift); }
+@media (max-width: 900px) { .nb-knopf { display: inline-block; } .nb-nav { display: none; width: 100%; } .nb-nav.ist-offen { display: flex; } .nb-nav .ws-menue a { border-bottom: 1px solid var(--ws-rand); border-radius: 10px; } }
+@media (max-width: 600px) { .nb-kopf, .nb-haupt, .nb-fuss .ws-fuss-innen { padding-left: max(16px, 4vw); } body { background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--nb-linie) 31px 32px); } .nb-haupt .ws-bloecke > .ws-block { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nb-haupt .ws-bloecke > .ws-block { transform: none !important; } }
+/* dunkel = Wandtafel mit Kreide */
+html.ws-modus-dunkel { --ws-grund: #22322b; --ws-flaeche: #2b3e35; --ws-text: #eef3ee; --ws-leise: #b5c4b9; --ws-rand: #4d6458; --ws-akzent: #ffd166; --nb-linie: transparent; --nb-rand: transparent; --nb-zettel: #3a5246; --nb-band: rgba(255,255,255,.12); }
+html.ws-modus-dunkel .nb-haupt .ws-b-begruessung, html.ws-modus-dunkel .nb-haupt .ws-b-begruessung * { color: #fff; }
+html.ws-modus-dunkel body { background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.05), transparent 60%); }
+@media (prefers-color-scheme: dark) { html.ws-modus-auto { --ws-grund: #22322b; --ws-flaeche: #2b3e35; --ws-text: #eef3ee; --ws-leise: #b5c4b9; --ws-rand: #4d6458; --ws-akzent: #ffd166; --nb-linie: transparent; --nb-rand: transparent; --nb-zettel: #3a5246; --nb-band: rgba(255,255,255,.12); }
+  html.ws-modus-auto .nb-haupt .ws-b-begruessung, html.ws-modus-auto .nb-haupt .ws-b-begruessung * { color: #fff; } html.ws-modus-auto body { background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.05), transparent 60%); } }
