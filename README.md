@@ -25,6 +25,10 @@ Made by Manuel Marmillod · Live demo and more free weather tools: **[wetter-ues
 Full guide: [`ANLEITUNG.html`](ANLEITUNG.html) (EN · DE · FR) and [`ANLEITUNG-WEBSPACE.html`](ANLEITUNG-WEBSPACE.html).
 Questions? Forum: [wetter-uesslingen.ch community](https://wetter-uesslingen.ch/?s=community&k=wwv)
 
+## Updates
+
+WWV is improved regularly. Check **[wetter-uesslingen.ch](https://wetter-uesslingen.ch/?s=skripte#vorlagen)** from time to time for new versions (your version is shown in the admin). Updating: upload the new files – your settings and data stay.
+
 ## Licence (short version)
 
 Free of charge, source code open to read and adapt – **© 2026 Manuel Marmillod**. Full text: [`LICENSE.txt`](LICENSE.txt).
